@@ -1,0 +1,19 @@
+// The complete page: the virtual company with Desk inside.
+const test = require("node:test"), assert = require("node:assert"), { company, close } = require("../support/company.cjs"), B = require("../support/browser.cjs");
+test.after(close);
+const right = (w, s) => { const r = w.rep; assert.ok(r?.ready, "the end check is there"); assert.equal(r.on, r.all, "every problem is on Desk"); assert.equal(r.twice, 0, "nothing twice"); assert.equal(r.tkOk, r.tk, "every ticket has the right state"); assert.equal(r.wtOk, r.wt, "every customer who wrote again is marked"); assert.equal(r.meetsOn, r.meets, "every meeting request arrived"); assert.equal(w.mails.filter(m => !s.got[m.id]).length, 0, "every email was read"); return r; };
+test("B-00 the test browser can't reach the internet", async () => {
+  const a = await company({ seed: 1 }); const r = await a.p.evaluate(async () => { const t = async f => { try { await f(); return "reached"; } catch { return "stopped"; } }; return { fetch: await t(() => fetch("https://example.com/", { mode: "no-cors" })), ws: await new Promise(r => { const w = new WebSocket("wss://example.com/"); let open = 0; w.onmessage = () => open = 1; setTimeout(() => { try { w.close(); } catch { } r(open ? "reached" : "stopped"); }, 300); }), worker: await t(async () => { const x = await navigator.serviceWorker.register("/engine.js"); if (!x || !x.active && !x.installing) throw 1; }) }; });
+  assert.deepEqual(r, { fetch: "stopped", ws: "stopped", worker: "stopped" }); assert.deepEqual(Object.keys(B.reached), [B.origin()]); assert.ok(B.blocked["example.com"]); assert.ok(B.blocked["websocket example.com"], "the web socket was stopped by the test rule"); await a.close();
+});
+test("B-01 the page starts without errors", async () => { const a = await company({ seed: 2 }); assert.match(await a.p.innerText("#view"), /Start the shift/); assert.equal(await a.p.locator("#start").count(), 1); assert.deepEqual(a.errs, []); await a.close(); });
+test("B-04 every part of the company opens", async () => { const a = await company({ dump: "76", ai: "" }); for (const [env, says] of [["customers", /Alder|Harlow/], ["departments", /Mina Cole/], ["csm", /Inbox|inbox/], ["exam", /50/]]) { await a.p.click(`nav [data-env=${env}]`); await a.p.waitForTimeout(120); assert.match(await a.p.innerText("body"), says, env); } assert.deepEqual(a.errs, []); await a.close(); });
+test("B-20 start, pause, continue and end a shift", async () => {
+  const a = await company({ seed: 31 }); await a.shift({ stop: c => /^(9|10|11):/.test(c) }); await a.p.click("#pause"); await a.p.waitForTimeout(150); const c = await a.clock(); await a.p.waitForTimeout(400); assert.equal(await a.clock(), c, "the clock stands still"); await a.p.click("#pause"); await a.p.waitForTimeout(400); assert.notEqual(await a.clock(), c, "the clock goes on");
+  await a.p.click("#end"); await a.p.waitForSelector("#start", { timeout: 20000 }); assert.deepEqual(a.errs, []); await a.close();
+});
+test("B-23 a normal day: everything arrives on Desk, and the same start gives the same emails", async () => {
+  const day = async () => { const a = await company({ seed: 777 }); await a.shift(); const w = await a.world(); right(w, await a.saved()); assert.deepEqual(a.errs, []); await a.close(); return JSON.stringify(w.mails.map(m => [m.t, m.from, m.to, m.subject])); }; const [x, y] = await Promise.all([day(), day()]); assert.equal(x, y);
+});
+test("B-24 a busy day: 25 problems, all on Desk", async () => { const a = await company({ seed: 701 }); await a.shift({ busy: 1 }); assert.equal(right(await a.world(), await a.saved()).came, 25); assert.deepEqual(a.errs, []); await a.close(); });
+test("B-25 a day without the AI: everything still arrives", async () => { const a = await company({ seed: 32, ai: "down" }); await a.shift({ busy: 1 }); right(await a.world(), await a.saved()); await a.close(); });

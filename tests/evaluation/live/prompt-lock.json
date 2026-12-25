@@ -1,0 +1,15 @@
+{
+ "note": "The frozen question of the first benchmark. If Desk's question changes on purpose, the old numbers can't be compared any more: give the benchmark a new version, see docs/AI_BENCHMARK_POLICY.md.",
+ "benchmark": 1,
+ "file": "virtual-company/desk-src/live.js",
+ "askSha256": "a07f26defd25cd0f5b3064d1d0b8edf4f1485a9dbcbb3ea0ff3d8d31385a1c1b",
+ "checkSha256": "a5db29aec332cf5102bef5d13de62f81de5cd7fb1b7991e7cafb57570ae1419a",
+ "version": "desk-prompt-9adebf29fd69",
+ "promptsSha256": "7089ca669eca4f77bf19888f9fe6fa7157daaa2492eaac714e4071470729a248",
+ "setting": {
+  "day": "2027-01-11",
+  "time": "9:00 AM",
+  "learnedRules": 4,
+  "corrections": 3
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "note": "Fingerprints of the first test set. These two files never change. A correction becomes a new version.",
+ "version": 1,
+ "frozenOn": "2026-12-24",
+ "files": {
+  "inputs.json": "2325b10eafec439349196cd95296affcdf8475cbf40f5360d044b42f844c651c",
+  "labels.json": "1f836cbec30e09f90a7272ed17bc5a1e01e11af20131a3088b87e49840492024"
+ }
+}

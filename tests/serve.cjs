@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// Opens the virtual company with Desk on this computer: node tests/serve.cjs [port]
+// The older demo (legacy) is a separate program with a separate address: node tests/serve.cjs --legacy [port]
+// Files are only read. Without claude.ai there is no Claude, so the people use prepared texts and Desk uses its word rules.
+const http = require("http"), fs = require("fs"), path = require("path"), legacy = process.argv.includes("--legacy"), dir = path.resolve(__dirname, legacy ? "../csm-request-desk" : "../virtual-company") + path.sep, port = +(process.argv.slice(2).find(x => /^\d+$/.test(x)) || process.env.DESK_PORT || (legacy ? 4174 : 4173));
+// Another port means another store in the browser, so the older demo can't see or change what the current Desk saved. The file itself stays as it is, only the served page gets the line on top
+const mark = `<div role="note" style="position:sticky;top:0;z-index:99;background:#7a4a00;color:#fff;padding:10px 16px;font:600 16px/1.4 system-ui;text-align:center">Older demo, not the current Desk. It has its own invented tickets, it is not connected to the virtual company, and it doesn't follow the current approval rules.</div>`, body = f => legacy && f.endsWith(".html") ? fs.readFileSync(f, "utf8").replace("<body>", () => `<body>${mark}`) : fs.readFileSync(f);
+const types = { ".js": "text/javascript", ".html": "text/html" };
+const s = http.createServer((q, r) => { let u; try { u = decodeURIComponent(q.url.split("?")[0]); } catch { r.writeHead(400); return r.end(); } const f = path.join(dir, u === "/" ? "index.html" : u); if (q.method !== "GET" || !f.startsWith(dir) || !types[path.extname(f)] || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.setHeader("content-type", types[path.extname(f)]); r.setHeader("cache-control", "no-store"); r.end(body(f)); });
+s.on("error", e => { console.error(e.code === "EADDRINUSE" ? `Port ${port} is in use. Try: node tests/serve.cjs ${port + 1}` : String(e)); process.exit(1); }).listen(port, "localhost", () => console.log(`${legacy ? "Older demo (legacy). " : ""}Open http://localhost:${port} (stop with Ctrl C)`));

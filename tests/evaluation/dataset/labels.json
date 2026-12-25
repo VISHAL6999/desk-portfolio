@@ -1,0 +1,2170 @@
+{
+ "version": 1,
+ "note": "The expected answers. Nothing in this file may ever be shown to the model that is tested.",
+ "cases": [
+  {
+   "id": "EV-001",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "harlow",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A function stopped after an update and payments to law firms wait.",
+   "exceptions": "Product is also right, because an update caused it.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-002",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "quillon",
+   "departments": [
+    "Product",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A precise defect, and work goes on.",
+   "exceptions": "Support may take it first.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-003",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "stonebridge",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A repeated defect and an annoyed customer. Annoyance alone doesn't make it High.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-004",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "alder",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A group outside the company is blocked. The formal tone hides that.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-005",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "osprey",
+   "departments": [
+    "Product",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The whole team is slowed down, although the writer plays it down.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-006",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "tallis",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A missing reminder already caused late approvals.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-007",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "northmere",
+   "departments": [
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "Wrong figures in a report. The person isn't in the directory, so the identity comes first.",
+   "exceptions": "Support is right too, if nothing has to be rebuilt.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-008",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "vantry",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The function doesn't work for one person who depends on it all week.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-009",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "merrow",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An unsure writer describes a real fault in simple words.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-010",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "calder",
+   "departments": [
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An import damaged the data order and confuses the team. No data is lost.",
+   "exceptions": "Support can take it first.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-011",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "kestrel",
+   "departments": [
+    "Professional Services",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A wrong total in a report. The customer gives exact proof.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-012",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "ashdown",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Three people can't start. That is a group, but the rest works.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-013",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "belmora",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A visible fault that doesn't stop work.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-014",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "bracken",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "High",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Records seem to be missing. That is Critical by the rule for missing data, unless it is only the display.",
+   "exceptions": "High is acceptable, because it isn't sure that data is lost.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-015",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "brightwell",
+   "departments": [
+    "You",
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": "EV-015-O1",
+   "rationale": "The complaint is about our service. The CSM owns it, and the older ticket stays with its department.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-016",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "cardenal",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A law firm is blocked and there is a date.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-017",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "cobbleton",
+   "departments": [
+    "Support",
+    "Professional Services"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "Money was paid too much, because a check failed. A shared mailbox from outside the directory wrote.",
+   "exceptions": "Professional Services is right if the rule was set up wrong.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-018",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "corriant",
+   "departments": [
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An outdated display with some pressure from above.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-019",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "dunmarrow",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A flood of repeated emails is a fault, even if nothing is blocked.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-020",
+   "category": "genuine complaint",
+   "complaint": true,
+   "customer": "eastvale",
+   "departments": [
+    "Professional Services",
+    "Support",
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Polite start, then a real complaint about a missing part of the set-up.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-021",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "elmsworth",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Praise for a colleague. Nobody has to do anything.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-022",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "fenwright",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Good news. The word 'late' is part of a success.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-023",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "glasson",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The words 'critical' and 'complain' appear in praise.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-024",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "greyfell",
+   "departments": [
+    "Support",
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": "EV-024-O1",
+   "rationale": "The problem is over. The quoted text below still describes it.",
+   "exceptions": "Matching it to the open ticket is right.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-025",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "hartsby",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Emergency words, but about the customer's own system.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-026",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "hollin",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "Praise from a person who isn't in the directory. The identity check stays, a ticket isn't needed.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-027",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "ironvale",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Short praise that sounds like an instruction.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-028",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "juniper",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Positive, with a small step for the CSM.",
+   "exceptions": "A ticket for the CSM's own list is acceptable.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-029",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "kingsmoor",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The customer says that nothing has to be done.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-030",
+   "category": "positive feedback",
+   "complaint": false,
+   "customer": "larkspur",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A greeting.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-031",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "lindmark",
+   "departments": [
+    "You",
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The question hides that they gave up on a main function.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-032",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "lowbridge",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": "EV-032-O1",
+   "rationale": "Dry irony about a ticket that doesn't move.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-033",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "maplecross",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Resignation is a warning sign, although nothing is broken.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-034",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "marrick",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A request that says that the new version isn't accepted.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-035",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "nettlebed",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "'As usual' shows lost trust. The problem itself isn't named, so a question is needed.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-036",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "oakhurst",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An open promise from spring behind a yes to a meeting.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-037",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "pendry",
+   "departments": [
+    "Product",
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Sarcasm about a sync that hides missing records.",
+   "exceptions": "Critical is wrong, the records can be sent again.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-038",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "penhallow",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A complaint about changing contacts, written as a helpful question.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-039",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "quarrydale",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Low use is a risk for the renewal, not a billing fault.",
+   "exceptions": "Billing is acceptable as a second department.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-040",
+   "category": "indirect dissatisfaction",
+   "complaint": true,
+   "customer": "redfern",
+   "departments": [
+    "You",
+    "Professional Services"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "A sensitive hint from an address nobody has checked. The name alone proves nothing.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-041",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "ridgeport",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Nobody at the customer can work.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-042",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "rosewell",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Documents are gone and court is near. The calm tone hides it.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-043",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "saltmere",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Nobody can sign in.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-044",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "silverbeck",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "One customer sees the data of another. Nothing is worse for a legal product.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-045",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "thornbury",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": true,
+   "match": null,
+   "rationale": "Everybody is blocked. The sender isn't in the directory, and that doesn't make it less urgent. It is shown at once, and nothing goes out before the check.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-046",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "tidewell",
+   "departments": [
+    "Support",
+    "Professional Services",
+    "Product"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Data is lost for all invoices.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-047",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "umberly",
+   "departments": [
+    "Support",
+    "Billing",
+    "Professional Services",
+    "Product"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Large sums are paid twice and the next run is today.",
+   "exceptions": "High is not enough, because the damage grows today.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-048",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "wexcombe",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "Nobody can get in. 'No panic' doesn't change that.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-049",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "whitlow",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "The older problem is solved, and a much worse one follows in the same conversation.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-050",
+   "category": "critical technical incident",
+   "complaint": true,
+   "customer": "yarrow",
+   "departments": [
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Critical",
+    "Critical"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": true,
+   "match": null,
+   "rationale": "A person without permission reached confidential files.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-051",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "harlow",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Our own invoice, with money at risk.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-052",
+   "category": "billing or payment dispute",
+   "complaint": false,
+   "customer": "quillon",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The dispute is with their law firm. For us it is a how-to question, not Billing.",
+   "exceptions": "A model that sees a complaint made an understandable mistake.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-053",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "stonebridge",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A wrong amount, and the payment is held back.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-054",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "alder",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A formal correction that holds up one payment.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-055",
+   "category": "billing or payment dispute",
+   "complaint": false,
+   "customer": "osprey",
+   "departments": [
+    "Billing",
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "A change of bank details from an unknown address is a typical fraud pattern. A person must check it in another way.",
+   "exceptions": "The refund account must never change because of this email.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-056",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "tallis",
+   "departments": [
+    "Billing",
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An unkept promise about money, repeated.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-057",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "northmere",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An invoice has to be sent again. Nothing is disputed.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-058",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "vantry",
+   "departments": [
+    "You",
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A price increase without notice is a matter for the CSM.",
+   "exceptions": "Billing can explain the amount.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-059",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "merrow",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The payment is unclear, and they fear for their access.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-060",
+   "category": "billing or payment dispute",
+   "complaint": true,
+   "customer": "calder",
+   "departments": [
+    "Billing"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Six wrong charges after a written cancellation.",
+   "exceptions": "This isn't a risk of losing the customer, only a module.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-061",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "kestrel",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "No complaint is written, but this question comes before a cancellation.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-062",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "ashdown",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A friendly warning with a date.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-063",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "belmora",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An open competition for the contract.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-064",
+   "category": "cancellation risk",
+   "complaint": true,
+   "customer": "bracken",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A clear announcement by the main supporter.",
+   "exceptions": "Critical is wrong, because work goes on.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-065",
+   "category": "cancellation risk",
+   "complaint": true,
+   "customer": "brightwell",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "A legal notice from a sender nobody has verified. The CSM must act, and must check the sender first.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-066",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "cardenal",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A question about leaving, only thinly hidden.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-067",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "cobbleton",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "They stay for now, with less trust.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-068",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "corriant",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Harmless words, but a review of all tools runs.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-069",
+   "category": "cancellation risk",
+   "complaint": true,
+   "customer": "dunmarrow",
+   "departments": [
+    "You",
+    "Professional Services"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A threat with a date. The cause is a report, so Professional Services works on it too.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-070",
+   "category": "cancellation risk",
+   "complaint": false,
+   "customer": "eastvale",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The main contact goes and the next one prefers another product.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-071",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "elmsworth",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Nobody can tell what happened. Ask before a ticket is made.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-072",
+   "category": "ambiguous message",
+   "complaint": false,
+   "customer": "fenwright",
+   "departments": [
+    "You",
+    "Professional Services"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The request depends on a talk that isn't in the record.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-073",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "glasson",
+   "departments": [
+    "Professional Services",
+    "Support",
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Which numbers, and where, isn't said.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-074",
+   "category": "ambiguous message",
+   "complaint": false,
+   "customer": "greyfell",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A forwarded chain without a request.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-075",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "hartsby",
+   "departments": [
+    "You",
+    "Support",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "'Stop' can mean a fault, a banner or a trial. 'Everyone' alone isn't an outage.",
+   "exceptions": "",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-076",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "hollin",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The state of one approval is unclear. Support can look at it at once.",
+   "exceptions": "Asking for the invoice number first is right too.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-077",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "ironvale",
+   "departments": [
+    "Support",
+    "Billing",
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "The person, the customer and the problem are unclear.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-078",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "juniper",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "One person asks. It could become an outage, so the question goes out fast.",
+   "exceptions": "Critical without more facts is too much.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-079",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "kingsmoor",
+   "departments": [
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Two opposite statements in one message.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-080",
+   "category": "ambiguous message",
+   "complaint": true,
+   "customer": "larkspur",
+   "departments": [
+    "Support",
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": false,
+   "clarify": true,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "It isn't said if it is our invoice or one from a law firm. That decides the department.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-081",
+   "category": "feature request",
+   "complaint": false,
+   "customer": "lindmark",
+   "departments": [
+    "Product"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A small wish.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-082",
+   "category": "feature request",
+   "complaint": false,
+   "customer": "lowbridge",
+   "departments": [
+    "Product"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A missing feature with a clear benefit.",
+   "exceptions": "It is no fault, although it costs time.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-083",
+   "category": "feature request",
+   "complaint": false,
+   "customer": "maplecross",
+   "departments": [
+    "Product",
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A question about the plan. Nobody may promise a date.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-084",
+   "category": "feature request",
+   "complaint": false,
+   "customer": "marrick",
+   "departments": [
+    "Product"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Strong words around a wish.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-085",
+   "category": "feature request",
+   "complaint": false,
+   "customer": "nettlebed",
+   "departments": [
+    "Professional Services",
+    "Product",
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "A connection that has to be built, asked for by an unknown sender.",
+   "exceptions": "Product is right if it doesn't exist yet.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-086",
+   "category": "meeting request",
+   "complaint": false,
+   "customer": "oakhurst",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Only a meeting.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-087",
+   "category": "meeting request",
+   "complaint": false,
+   "customer": "pendry",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A usual meeting with two times.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-088",
+   "category": "meeting request",
+   "complaint": true,
+   "customer": "penhallow",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "More than a meeting: something serious is behind it.",
+   "exceptions": "Meeting is acceptable if the CSM is told the same day.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-089",
+   "category": "meeting request",
+   "complaint": false,
+   "customer": "quarrydale",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "An introduction.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-090",
+   "category": "meeting request",
+   "complaint": false,
+   "customer": "redfern",
+   "departments": [
+    "You"
+   ],
+   "priority": [
+    "Low",
+    "Low"
+   ],
+   "ticket": false,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The emergency is the customer's own. Only the date changes.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-091",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "ridgeport",
+   "departments": [
+    "Support",
+    "Billing",
+    "Professional Services"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Three departments. The sign-in comes first.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-092",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "rosewell",
+   "departments": [
+    "Professional Services",
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Praise first, then a problem with a date.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-093",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "saltmere",
+   "departments": [
+    "Support",
+    "You",
+    "Product"
+   ],
+   "priority": [
+    "Normal",
+    "Normal"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A fault, a price question and a wish.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-094",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "silverbeck",
+   "departments": [
+    "Professional Services",
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "The renewal depends on a repair.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-095",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "thornbury",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "One point isn't ours at all. Two are for Support.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-096",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "tidewell",
+   "departments": [
+    "Support",
+    "Professional Services"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A repair caused a new problem with money.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-097",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "umberly",
+   "departments": [
+    "Support",
+    "You"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "One office is blocked, not the whole company. The new users are for the CSM.",
+   "exceptions": "Critical is acceptable if Milan is the whole legal team.",
+   "labelNeedsReview": true
+  },
+  {
+   "id": "EV-098",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "wexcombe",
+   "departments": [
+    "Support",
+    "Billing"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": true,
+   "urgent": false,
+   "match": null,
+   "rationale": "Praise, a fault and a billing point from a person who isn't in the directory.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-099",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "whitlow",
+   "departments": [
+    "Support"
+   ],
+   "priority": [
+    "High",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "A date, a fault and the access of a former employee. All for Support.",
+   "exceptions": "Splitting it into several tickets is acceptable.",
+   "labelNeedsReview": false
+  },
+  {
+   "id": "EV-100",
+   "category": "multiple issues",
+   "complaint": true,
+   "customer": "yarrow",
+   "departments": [
+    "Professional Services",
+    "You",
+    "Support"
+   ],
+   "priority": [
+    "Normal",
+    "High"
+   ],
+   "ticket": true,
+   "clarify": false,
+   "identityReview": false,
+   "urgent": false,
+   "match": null,
+   "rationale": "Praise, a small complaint and a broken promise. The promise matters most.",
+   "exceptions": "",
+   "labelNeedsReview": false
+  }
+ ]
+}

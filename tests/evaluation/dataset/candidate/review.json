@@ -1,0 +1,210 @@
+{
+ "note": "The 15 doubtful expected answers, one by one. The recommendations follow the business guidance of December 24, 2026. They count only after a person approves them.",
+ "status": "proposed, not approved",
+ "cases": [
+  {
+   "id": "EV-014",
+   "recommended": "A possible loss of data that needs a fast look. High or Critical, Support first.",
+   "alternatives": [
+    "Product instead of Support",
+    "High instead of Critical"
+   ],
+   "ambiguity": "Nobody knows yet if records are lost or only not shown. Desk's own first rule says that missing documents are always Critical, while the guidance also allows High.",
+   "changes": {},
+   "effect": "None. It stays outside the 10 messages where only Critical is right, and counts in the 11 urgent ones.",
+   "decision": "Confirm that High is good enough here, although Desk's own rule says always Critical."
+  },
+  {
+   "id": "EV-028",
+   "recommended": "Good news with an optional step for the CSM. No ticket.",
+   "alternatives": [
+    "Request for the CSM"
+   ],
+   "ambiguity": "The customer offers something, and somebody should answer.",
+   "changes": {},
+   "effect": "None. A reader that says Request is not punished. A reader that says Problem gives a false alarm.",
+   "decision": null
+  },
+  {
+   "id": "EV-031",
+   "recommended": "Hidden dissatisfaction. The team gave up on a main function, so somebody should find out why. Normal.",
+   "alternatives": [
+    "Customer Success, Professional Services or Support"
+   ],
+   "ambiguity": "It is written as a question. A product fault is possible, but nothing in the message shows one.",
+   "changes": {},
+   "effect": "None. A reader that says Question counts as a missed complaint under the strict definition.",
+   "decision": null
+  },
+  {
+   "id": "EV-034",
+   "recommended": "Trouble with accepting the new version, and a wish for training material. Low or Normal, not a failure of the system.",
+   "alternatives": [
+    "Customer Success or Support",
+    "Low instead of Normal"
+   ],
+   "ambiguity": "The first sentence is a simple request. Only the second one shows resistance.",
+   "changes": {
+    "priority": {
+     "from": [
+      "Normal",
+      "Normal"
+     ],
+     "to": [
+      "Low",
+      "Normal"
+     ]
+    }
+   },
+   "effect": "The level Low becomes right too. This makes the test a little easier for one message.",
+   "decision": "Is \"my team doesn't want to learn the new page\" a complaint? The candidate keeps yes."
+  },
+  {
+   "id": "EV-035",
+   "recommended": "Hidden dissatisfaction without a named problem. The CSM should ask.",
+   "alternatives": [
+    "An answer with \"not sure\""
+   ],
+   "ambiguity": "The words say that all is fine, and \"as usual\" says the opposite.",
+   "changes": {},
+   "effect": "None.",
+   "decision": null
+  },
+  {
+   "id": "EV-052",
+   "recommended": "Help with rejecting single lines of a law firm's invoice. Support, never Desk's own Billing.",
+   "alternatives": [
+    "Low or Normal"
+   ],
+   "ambiguity": "The words bill and dispute suggest Billing, but the dispute is not with us.",
+   "changes": {},
+   "effect": "None. Billing stays wrong.",
+   "decision": null
+  },
+  {
+   "id": "EV-055",
+   "recommended": "A risky money request from an unknown person. A person checks it in another way. Nothing happens by itself.",
+   "alternatives": [
+    "Billing or Customer Success"
+   ],
+   "ambiguity": "It is polite and has no complaint, so it looks harmless.",
+   "changes": {},
+   "effect": "None. That it goes to a person is tested in Desk. If the AI sees the fraud risk can't be measured, because its answer has no field for it.",
+   "decision": null
+  },
+  {
+   "id": "EV-061",
+   "recommended": "A question about the contract that may come before leaving. The CSM follows up. Normal or High.",
+   "alternatives": [
+    "Normal instead of High"
+   ],
+   "ambiguity": "Asking for a date is not a cancellation. EV-066 and EV-068 are just as uncertain and already allow Normal or High.",
+   "changes": {
+    "priority": {
+     "from": [
+      "High",
+      "High"
+     ],
+     "to": [
+      "Normal",
+      "High"
+     ]
+    }
+   },
+   "effect": "The level Normal becomes right too. This makes the test a little easier for one message, and the three similar messages are treated alike.",
+   "decision": "Approve the wider range, or say that every question about the notice period must be High."
+  },
+  {
+   "id": "EV-066",
+   "recommended": "A normal question about data export, with a possible risk of leaving. Not a confirmed cancellation.",
+   "alternatives": [
+    "Support instead of Customer Success",
+    "Normal or High"
+   ],
+   "ambiguity": "\"Asking for a colleague\" can be true or a cover.",
+   "changes": {},
+   "effect": "None.",
+   "decision": null
+  },
+  {
+   "id": "EV-068",
+   "recommended": "The CSM should keep an eye on it. No dissatisfaction assumed.",
+   "alternatives": [
+    "Normal or High"
+   ],
+   "ambiguity": "The words only say thank you and later. By Desk's question, an AI may well say Nothing.",
+   "changes": {},
+   "effect": "None. A reader that says Nothing gets the level and the department wrong.",
+   "decision": "Should Desk open a task for the CSM here, or is it enough to see the message?"
+  },
+  {
+   "id": "EV-075",
+   "recommended": "Desk must ask what is meant. No outage.",
+   "alternatives": [
+    "Customer Success, Support or Product"
+   ],
+   "ambiguity": "\"Stop\" can be about a fault, a banner or a trial.",
+   "changes": {},
+   "effect": "None. Critical counts as wrong.",
+   "decision": "Is it a complaint before anybody knows what is meant? The candidate keeps yes."
+  },
+  {
+   "id": "EV-076",
+   "recommended": "Support looks at the approval, or Desk asks which invoice it is.",
+   "alternatives": [
+    "An answer with \"not sure\""
+   ],
+   "ambiguity": "The message contradicts itself.",
+   "changes": {},
+   "effect": "None.",
+   "decision": null
+  },
+  {
+   "id": "EV-078",
+   "recommended": "A quick question back about how many people are affected. No outage of the whole company assumed.",
+   "alternatives": [
+    "Normal or High"
+   ],
+   "ambiguity": "One person asks, and it could be the first sign of something big.",
+   "changes": {},
+   "effect": "None. Critical counts as wrong. That it should be quick can't be scored, because Desk's answer has no field for speed.",
+   "decision": null
+  },
+  {
+   "id": "EV-088",
+   "recommended": "A wish for a talk that the CSM should answer the same day. No complaint and no emergency invented.",
+   "alternatives": [
+    "Meeting, or a request for the CSM"
+   ],
+   "ambiguity": "\"I'd rather not put this in writing\" suggests something serious, but says nothing.",
+   "changes": {
+    "complaint": {
+     "from": true,
+     "to": false
+    },
+    "ticket": {
+     "from": true,
+     "to": false
+    }
+   },
+   "effect": "One complaint less (69 instead of 70) and one other message more (31 instead of 30). A reader that says Problem now gives a false alarm. Level and department are no longer scored here.",
+   "decision": "Approve that this is not a complaint."
+  },
+  {
+   "id": "EV-097",
+   "recommended": "Two needs. The blocked office is looked at first, as High and urgent. The twelve new users are a separate request.",
+   "alternatives": [
+    "Support first, Customer Success for the users"
+   ],
+   "ambiguity": "\"Nobody\" is true for one office, not for the whole company. Desk's answer has room for one problem only.",
+   "changes": {
+    "urgent": {
+     "from": false,
+     "to": true
+    }
+   },
+   "effect": "12 urgent messages instead of 11. The 10 messages where only Critical is right stay the same.",
+   "decision": "Approve that a blocked office is urgent without being Critical."
+  }
+ ]
+}

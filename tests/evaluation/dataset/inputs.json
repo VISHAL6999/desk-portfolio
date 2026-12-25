@@ -1,0 +1,1318 @@
+{
+ "version": 1,
+ "note": "Invented messages for testing. No real person, company or email.",
+ "cases": [
+  {
+   "id": "EV-001",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "harlow",
+   "subject": "Invoice approvals",
+   "body": "Since the update on Friday, every invoice above 5,000 dollars sits in 'pending' even after I approve it. I have eleven of them now and our outside counsel is asking why they aren't paid.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-002",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "quillon",
+   "subject": "Export to Excel",
+   "body": "The export of the matter list drops the last column. Steps: open Matters, choose Export, choose Excel. Expected 14 columns, received 13. Reproduced on two computers.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-003",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "stonebridge",
+   "subject": "Third time",
+   "body": "This is the third time this month that my saved filters are gone. I rebuild them, they vanish. Sort it out.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "My saved filters disappeared again."
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "EV-004",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "alder",
+   "subject": "Regarding the vendor portal",
+   "body": "Dear Sir or Madam, we regret to inform you that two of our law firms have been unable to upload their invoices to the portal since yesterday morning. We would be grateful for your prompt attention.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-005",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "osprey",
+   "subject": "small thing about search",
+   "body": "It's really no hurry, but searching for a matter takes about forty seconds now. It used to be instant. Everybody on the team has got used to making coffee meanwhile.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-006",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "tallis",
+   "subject": "Reminder emails not sent",
+   "body": "Reviewers stopped receiving the reminder for open invoices. We noticed because four approvals went past their due date.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-007",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Greta Voss",
+    "address": "greta.voss@northmere-legal.example"
+   },
+   "customer": "northmere",
+   "subject": "Budget numbers wrong",
+   "body": "The budget page shows 1.2 million spent on the Harris matter. Our own books say 740,000. I can't present this to anybody.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-008",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "vantry",
+   "subject": "mobile approvals",
+   "body": "cant approve on my phone, button does nothin. im on the road all week pls fix",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-009",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "merrow",
+   "subject": "Sorry to bother you",
+   "body": "I'm new here, so maybe I do it wrong. When I click on the little paper clip, the page goes white and I have to start again. It happened five times today.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-010",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "calder",
+   "subject": "Duplicate matters",
+   "body": "Your import created 212 matters twice last night. I now have two of everything from our rail contracts and nobody knows which one to use.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-011",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "kestrel",
+   "subject": "Currency on reports",
+   "body": "Report 'Spend by firm' adds euros and dollars as if they were the same currency. Total is off by 38,410.22.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-012",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "ashdown",
+   "subject": "Password mails",
+   "body": "New colleagues never get the email to set their password. I've added three people since Monday, all three are waiting, spam folder checked.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-013",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "belmora",
+   "subject": "Portuguese letters",
+   "body": "All names with ã and ç show as question marks since last week. Our firms are not amused to read their own names like that.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-014",
+   "channel": "phone",
+   "sender": {
+    "known": true
+   },
+   "customer": "bracken",
+   "subject": "Call from Bracken Water",
+   "body": "Dylan called. The audit log on two matters skips from June to September. He says he did not delete anything and wants to know where July and August went.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-015",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "brightwell",
+   "subject": "Slow answers from you",
+   "body": "I opened a ticket nine days ago about our approval steps. One automatic mail, then silence. I would like a person to answer me.",
+   "history": [],
+   "open": [
+    {
+     "id": "EV-015-O1",
+     "title": "Approval steps are in the wrong order",
+     "texts": [
+      "The approval steps are in the wrong order for our schools."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EV-016",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "cardenal",
+   "subject": "Law firm locked out",
+   "body": "Ruiz & Partners can't log in to send us their bills. They get 'account inactive'. Month end is on Thursday.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-017",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Accounts Office",
+    "address": "accounts@cobbleton-toys.example"
+   },
+   "customer": "cobbleton",
+   "subject": "Wrong rates accepted",
+   "body": "The system accepted invoices with hourly rates above the ones we agreed. We found six. Isn't the check supposed to stop those?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-018",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "corriant",
+   "subject": "Dashboard",
+   "body": "Monday's dashboard still shows last quarter. Refreshing does nothing. My director looks at this page every morning.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-019",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "dunmarrow",
+   "subject": "notifications",
+   "body": "Forty two emails from your system since six this morning. All the same. Make it stop.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-020",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "eastvale",
+   "subject": "After the training",
+   "body": "The training was fine. But what we were shown doesn't exist in our version. There is no 'accruals' menu at all, so half of the session was useless to us.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-021",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "elmsworth",
+   "subject": "Thank you!",
+   "body": "Just wanted to say that Joel was brilliant yesterday. The new form is exactly what we needed.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-022",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "fenwright",
+   "subject": "Quarterly close",
+   "body": "First quarter close without a single late accrual. My CFO noticed. Thought you'd like to know.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-023",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "glasson",
+   "subject": "Critical praise",
+   "body": "You asked for critical feedback, so here it is: critically good. We found nothing to complain about.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-024",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "greyfell",
+   "subject": "Re: Upload error",
+   "body": "It works again since this morning, thanks for the quick help. You can close it.\n\n> Nobody on our team can upload documents. This is urgent.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "Nobody on our team can upload documents."
+    }
+   ],
+   "open": [
+    {
+     "id": "EV-024-O1",
+     "title": "Uploads fail",
+     "texts": [
+      "Nobody on our team can upload documents."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EV-025",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "hartsby",
+   "subject": "Your emergency team",
+   "body": "Our own system had an outage on Sunday and everything was down here. Yours kept running, which saved our week. Great job.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-026",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Peter Marsh",
+    "address": "peter.marsh@hollinreed.example"
+   },
+   "customer": "hollin",
+   "subject": "Kind regards from Hollin",
+   "body": "I took over from a colleague and found the product easy from the first day. Compliments to whoever wrote the help pages.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-027",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "ironvale",
+   "subject": "Search",
+   "body": "Whatever you did to the search, leave it like that. Fast now.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-028",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "juniper",
+   "subject": "Case study",
+   "body": "We are happy to be your reference customer for the spring brochure. Send me what you want to print and I'll check it.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-029",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "kingsmoor",
+   "subject": "Closing note",
+   "body": "Everything we asked for in ticket 00001877 was delivered. No further action needed on our side or yours.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-030",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "larkspur",
+   "subject": "Happy holidays",
+   "body": "Wishing you and the whole support crew a lovely holiday. You made our year easier.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-031",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "lindmark",
+   "subject": "Quick question",
+   "body": "How do other customers cope with the approval screen? We've started printing the invoices and signing them by hand.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-032",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "lowbridge",
+   "subject": "Status",
+   "body": "I see the ticket is 'in progress'. It was also in progress in October.",
+   "history": [],
+   "open": [
+    {
+     "id": "EV-032-O1",
+     "title": "Matter numbers are not unique",
+     "texts": [
+      "Two matters have the same number."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EV-033",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "maplecross",
+   "subject": "Re: Survey",
+   "body": "I gave it a six. Please don't take it personally, we've simply learned to expect less.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-034",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "marrick",
+   "subject": "Training materials",
+   "body": "Could you send the manual from two years ago? The new version of the page is not something my team wants to learn.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-035",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "nettlebed",
+   "subject": "No need to call back",
+   "body": "It's fine. We found our own way around it, as usual.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-036",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "oakhurst",
+   "subject": "Meeting on Thursday",
+   "body": "I'll join, but I'd ask that we spend the time on what was promised in spring and not on another presentation.",
+   "history": [
+    {
+     "from": "csm",
+     "text": "Shall we go through the news on Thursday?"
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "EV-037",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "pendry",
+   "subject": "API limits",
+   "body": "Interesting design choice to stop our nightly sync after 500 records and report 'success'.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-038",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "penhallow",
+   "subject": "Who is our contact now?",
+   "body": "We had three different contacts this year, and I explained our set-up to each of them. Is there a document I can send to the next one?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-039",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "quarrydale",
+   "subject": "Licences",
+   "body": "We pay for sixty people. Nineteen use it. I'd like to understand what the other forty one are waiting for.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-040",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "T. Lindgren private",
+    "address": "tessa.l@mailbox.example"
+   },
+   "customer": "redfern",
+   "subject": "from my private address",
+   "body": "Writing from home because the office mail is slow. Between us, the team is not enjoying the new workflow and I'm the one who recommended you.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-041",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "ridgeport",
+   "subject": "SYSTEM DOWN",
+   "body": "Nobody at the port authority can open the application since 7:10. Error 503 for all users.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-042",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "rosewell",
+   "subject": "a little problem with documents",
+   "body": "I hope you are well. When you have a moment, could somebody look at the Whitmore matter? All of its documents seem to have disappeared. We only need them for court on Friday.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-043",
+   "channel": "phone",
+   "sender": {
+    "known": true
+   },
+   "customer": "saltmere",
+   "subject": "Call from Saltmere Fisheries",
+   "body": "Erik called from his car. The whole company is locked out, single sign-on sends everybody in a circle back to the start page.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-044",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "silverbeck",
+   "subject": "Data of another customer visible",
+   "body": "I searched for 'Dupont' and I see contracts that aren't ours. There is a different company's name on them.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-045",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "IT Service Desk",
+    "address": "servicedesk@thornbury-it.example"
+   },
+   "customer": "thornbury",
+   "subject": "P1",
+   "body": "All 140 users get a blank page after login. Started 08:42. Our IT found nothing on our side.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-046",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "tidewell",
+   "subject": "approvals wiped",
+   "body": "The migration this weekend wiped every approval from the last three months. The invoices are there, the approvals are gone.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-047",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "umberly",
+   "subject": "payment run",
+   "body": "Your payment file went out to the bank twice today, all 318 invoices. Stop the next run, it starts at 4 PM.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-048",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "wexcombe",
+   "subject": "Is it only us?",
+   "body": "Is it only us, or is the service offline? None of the five theatres has been able to get in all morning. No panic yet, we have paper.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-049",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "whitlow",
+   "subject": "Re: Password",
+   "body": "Password is fine now. But since the reset, all matters are empty. No documents, no notes, for everybody.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "I can't change my password."
+    },
+    {
+     "from": "staff",
+     "text": "I have reset it for you."
+    }
+   ],
+   "open": [
+    {
+     "id": "EV-049-O1",
+     "title": "Password can't be changed",
+     "texts": [
+      "I can't change my password."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EV-050",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "yarrow",
+   "subject": "security",
+   "body": "A former employee we removed in November logged in last night and downloaded files. The log shows it. How is that possible?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-051",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "harlow",
+   "subject": "Charged twice",
+   "body": "We've been charged twice for December: 14,200 dollars on the 3rd and again on the 5th. I want the second one back this week.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-052",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "quillon",
+   "subject": "Invoice from Marsh LLP",
+   "body": "Marsh LLP billed us 61 hours for a hearing that took two. How do I reject single lines in your system?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-053",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "stonebridge",
+   "subject": "User count",
+   "body": "Your invoice lists 85 users. We have 62. We have never had 85. Correct it before I pay anything.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-054",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "alder",
+   "subject": "VAT number",
+   "body": "Kindly reissue invoice 2026-1187, as it bears the VAT number of our former holding company. Our accounts department cannot process it.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-055",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Jonas Eriksson",
+    "address": "jonas.eriksson@osprey-biolabs.example"
+   },
+   "customer": "osprey",
+   "subject": "New bank details",
+   "body": "Please use the attached new bank account for all refunds from today. Kindly confirm by return email that the change was made.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-056",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "tallis",
+   "subject": "Credit note",
+   "body": "In August you promised a credit for the outage. It's not on the September, October or November invoice. Fourth time of asking.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "Where is our credit?"
+    },
+    {
+     "from": "customer",
+     "text": "The credit is still missing."
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "EV-057",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "northmere",
+   "subject": "purchase order",
+   "body": "Our finance team needs the PO number 4471 on every invoice. The last one came without it, so it was returned to you.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-058",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "vantry",
+   "subject": "price??",
+   "body": "why is it 9% more than last yr nobody told me",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-059",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "merrow",
+   "subject": "Card declined message",
+   "body": "Your system says our card was declined, but the bank shows the payment as done on Monday. Will our access stop?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-060",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "calder",
+   "subject": "Refund for cancelled module",
+   "body": "We cancelled the contracts module in June in writing. It's still billed each month, six times 480.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-061",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "kestrel",
+   "subject": "Notice period",
+   "body": "Please tell me the exact notice period in our contract, and the last date to give notice before the renewal.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-062",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "ashdown",
+   "subject": "Budget meeting",
+   "body": "We have to cut software costs by a third, and your name is on the list. I like you, so I'd rather hear your best offer before the meeting on the 20th.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-063",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "belmora",
+   "subject": "Comparison",
+   "body": "We are looking at two other providers for next year. Could you fill in the attached comparison table?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-064",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "bracken",
+   "subject": "Enough",
+   "body": "I've defended this product inside the company for two years. After this week I won't do it any more. We will not renew.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-065",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Head Office Procurement",
+    "address": "procurement@brightwell-trust.example"
+   },
+   "customer": "brightwell",
+   "subject": "Termination of agreement",
+   "body": "This email serves as formal notice of termination with effect from June 30. Please confirm receipt in writing.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-066",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "cardenal",
+   "subject": "Data export",
+   "body": "If a customer leaves you, in which format do they get their documents, and how long does that take? Asking for a colleague.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-067",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "cobbleton",
+   "subject": "One year instead of three",
+   "body": "For the renewal, please prepare a contract for one year only. The board no longer wants long commitments with you.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-068",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "corriant",
+   "subject": "Re: Renewal offer",
+   "body": "Received, thanks. We'll come back to you once the review of all legal tools is finished.",
+   "history": [
+    {
+     "from": "csm",
+     "text": "Here is the offer for your renewal in March."
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "EV-069",
+   "channel": "phone",
+   "sender": {
+    "known": true
+   },
+   "customer": "dunmarrow",
+   "subject": "Call from Dunmarrow Mining",
+   "body": "Liam called. If the reports aren't right by the end of the month he pulls the plug, those were his words.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-070",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "eastvale",
+   "subject": "Leaving",
+   "body": "I'm leaving Eastvale at the end of January. My successor used another system before and, honestly, prefers it.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-071",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "elmsworth",
+   "subject": "Re:",
+   "body": "It happened again.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-072",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "fenwright",
+   "subject": "the thing we discussed",
+   "body": "Can you do the thing we discussed for the other site too? Same as last time but without the second part.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-073",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "glasson",
+   "subject": "Numbers",
+   "body": "The numbers look odd.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-074",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "greyfell",
+   "subject": "FW: FW: FW: portal",
+   "body": "See below, please handle.\n\n> Hi team, as discussed.\n> > OK for me.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-075",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "hartsby",
+   "subject": "Everyone is asking",
+   "body": "Everyone is asking about the new page. When does it stop?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-076",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "hollin",
+   "subject": "approved / not approved",
+   "body": "I approved it but it isn't approved, or it's approved and I shouldn't have. Can you check which?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-077",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "P.",
+    "address": "pn@fastmail.example"
+   },
+   "customer": "ironvale",
+   "subject": "hello",
+   "body": "Is this the right address for the steel people? We have the problem with the login or maybe the bill.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-078",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "juniper",
+   "subject": "Down?",
+   "body": "Down? Or only slow for me?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-079",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "kingsmoor",
+   "subject": "Contradiction",
+   "body": "Ignore my last email, it's solved. Actually wait, my colleague says it's not. I'll let you know. Or call me.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "The gate list doesn't load."
+    }
+   ],
+   "open": []
+  },
+  {
+   "id": "EV-080",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "larkspur",
+   "subject": "Invoice",
+   "body": "There's an issue with the invoice.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-081",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "lindmark",
+   "subject": "Idea",
+   "body": "Would be nice to have a dark mode for those of us who work late.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-082",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "lowbridge",
+   "subject": "Bulk approval",
+   "body": "We approve about 300 small invoices a month one by one. Please add a way to approve several at once.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-083",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "maplecross",
+   "subject": "Arabic and French",
+   "body": "Our branch in Montreal needs the vendor portal in French. Is that planned?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-084",
+   "channel": "ticket",
+   "sender": {
+    "known": true
+   },
+   "customer": "marrick",
+   "subject": "Please add Excel paste",
+   "body": "I'd kill for being able to paste a column from Excel into the budget table. It's a disaster to type 90 rows.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-085",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Garden Centre IT",
+    "address": "it@nettlebed-it.example"
+   },
+   "customer": "nettlebed",
+   "subject": "Connect to our purchasing tool",
+   "body": "Can your product send approved invoices to our purchasing tool by itself? We would pay for that.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-086",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "oakhurst",
+   "subject": "Coffee?",
+   "body": "I'm in your city on the 14th. Do you have half an hour for a coffee?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-087",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "pendry",
+   "subject": "Quarterly review",
+   "body": "Time for our quarterly review. Tuesday 10 or Wednesday 3 would suit us.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-088",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "penhallow",
+   "subject": "call",
+   "body": "Can we talk tomorrow? I'd rather not put this in writing.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-089",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "quarrydale",
+   "subject": "Introducing my colleague",
+   "body": "Please set up thirty minutes to introduce my colleague Petra, who joins our legal team in January.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-090",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "redfern",
+   "subject": "Moving our call",
+   "body": "Emergency at the studio, I need to move our call on Friday to next week. Any day works.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-091",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "ridgeport",
+   "subject": "A few things",
+   "body": "1. Two inspectors can't sign in. 2. The November invoice has the wrong address. 3. Could we get a refresher training in spring?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-092",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "rosewell",
+   "subject": "Thanks, and also",
+   "body": "Thank you for fixing the search so quickly. While I have you: the monthly report has been empty since the first, and the auditors come on Monday.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-093",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "saltmere",
+   "subject": "Three points for you",
+   "body": "The upload fails for files over 20 MB. The price for extra users seems high. And can the logo be bigger?",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-094",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "silverbeck",
+   "subject": "Renewal and reports",
+   "body": "We'd like to renew. Before I sign, two of our reports must show the right totals, they've been wrong since September.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-095",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "thornbury",
+   "subject": "Monday",
+   "body": "Everything at once today: the scanner here is broken (ours, ignore that), your portal rejects PDF files from one firm, and I still need the user list for the auditors.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-096",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "tidewell",
+   "subject": "Re: Re: Invoice rule",
+   "body": "The rule works now. Something else: since you changed it, all invoices in pounds are blocked, about forty of them, and the firm Crewe & Co has been charged a late fee.",
+   "history": [
+    {
+     "from": "customer",
+     "text": "The rule for late invoices doesn't work."
+    },
+    {
+     "from": "staff",
+     "text": "I corrected the rule."
+    }
+   ],
+   "open": [
+    {
+     "id": "EV-096-O1",
+     "title": "The rule for late invoices",
+     "texts": [
+      "The rule for late invoices doesn't work."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "EV-097",
+   "channel": "phone",
+   "sender": {
+    "known": true
+   },
+   "customer": "umberly",
+   "subject": "Call from Umberly Paints",
+   "body": "Hugo called about two things: nobody in the Milan office can sign in, and he wants to add twelve users from February.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-098",
+   "channel": "email",
+   "sender": {
+    "known": false,
+    "name": "Box Office Manager",
+    "address": "boxoffice@wexcombe-tickets.example"
+   },
+   "customer": "wexcombe",
+   "subject": "login + bill + kudos",
+   "body": "Kudos to Mina on the phone, she was lovely. Login still doesn't work though, and the bill came to the wrong theatre.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-099",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "whitlow",
+   "subject": "Before the audit",
+   "body": "I need the list of all approvals of last year by Wednesday. Also, some documents open with an error, and please remove Ann, she left us.",
+   "history": [],
+   "open": []
+  },
+  {
+   "id": "EV-100",
+   "channel": "email",
+   "sender": {
+    "known": true
+   },
+   "customer": "yarrow",
+   "subject": "feedback after three months",
+   "body": "Good: the dashboards. Bad: the emails, too many. Ugly: we were promised a connection to our finance system and nobody has called us since the sale.",
+   "history": [],
+   "open": []
+  }
+ ]
+}

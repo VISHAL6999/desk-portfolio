@@ -1,0 +1,7 @@
+// Loaded before a program in the tests. Every attempt to open an outside connection is written down and refused
+const fs = require("fs"), net = require("net"), dns = require("dns"), file = process.env.DESK_TEST_NETLOG, local = h => !h || ["localhost", "127.0.0.1", "::1"].includes(h), note = what => { fs.appendFileSync(file, what + "\n"); };
+const real = net.Socket.prototype.connect; net.Socket.prototype.connect = function (...a) { const o = Array.isArray(a[0]) ? a[0][0] : a[0], h = typeof o === "object" ? o.host : typeof a[1] === "string" ? a[1] : ""; if (!o?.path && !local(h)) { note(`connect ${h}`); throw new Error("Refused by the test"); } return real.apply(this, a); };
+const look = dns.lookup; dns.lookup = (h, ...a) => { if (!local(h)) { note(`lookup ${h}`); const cb = a.at(-1); return process.nextTick(cb, new Error("Refused by the test")); } return look(h, ...a); };
+globalThis.fetch = async u => { note(`fetch ${u}`); throw new Error("Refused by the test"); };
+// The program refuses prices that are older than 30 days. So that these tests also pass next year, they run on the day when the prices were checked
+if (process.env.DESK_TEST_TODAY) { const Real = Date, day = Real.parse(process.env.DESK_TEST_TODAY + "T12:00:00Z"), t0 = Real.now(); globalThis.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [day + Real.now() - t0])); } static now() { return day + Real.now() - t0; } }; }

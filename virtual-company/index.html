@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Virtual company</title>
+<meta name="claude:search" content="A practice world for testing customer service tools. Fifty invented customers, four departments and one customer success manager each have their own mailbox and a login to a shared customer system with tickets. Start a shift, and the customers and colleagues write, call and open tickets, played by Claude, until the shift ends with a check. The viewer plays the customer success manager and answers from their own inbox or from a live desk that gathers every email and ticket. Looks like a mail program with a coloured strip for each side. Similar to a simulation game or a shared inbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0c1024,#eef1ff);--soft:light-dark(#4d5470,#a9b1d0);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#d3daf2,#2a3356);--cust:#1240e0;--dept:#7a1f6e;--csm:light-dark(#101418,#2b3350);--link:light-dark(#1240e0,#9db4ff);--warn:light-dark(#a3281a,#ff9d8d);--env:var(--csm)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-env=customers]{--env:var(--cust)}[data-env=departments]{--env:var(--dept)}[data-env=csm],[data-env=home]{--env:var(--csm)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1}ul{padding:0;list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--ink);background:none;border-radius:6px;padding:0 16px;font-weight:600;cursor:pointer}button:disabled{opacity:.5;cursor:default}.main{background:var(--env);border-color:var(--env);color:#fff}.link{border:0;padding:0;min-height:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left}
+:focus-visible{outline:3px solid #f2a100;outline-offset:2px}.soft{color:var(--soft)}.small{font-size:14px}.warn{color:var(--warn);font-weight:600}
+input,textarea,select{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:10px 12px;font-size:16px;width:100%;min-height:44px}textarea{min-height:150px;resize:vertical;line-height:1.5}label{display:block;font-weight:600;font-size:14px}label input,label textarea,label select{margin-top:4px;font-weight:400}
+header{background:var(--env);color:#fff;transition:background .2s}.bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px max(20px,2vw)}.bar h1{font-size:20px}.bar h1 button{border:0;padding:0;color:#fff;font:inherit;letter-spacing:inherit}nav{display:flex;flex-wrap:wrap;gap:2px}nav button{border:0;color:#fff;padding:0 12px}nav button[aria-current=page]{background:#fff;color:#0c1024}
+.time{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-variant-numeric:tabular-nums}.time b{font:600 18px "Space Grotesk",sans-serif}.time button{border-color:#fff;background:#fff;color:#0c1024}
+#note{background:var(--zone);padding:8px max(20px,2vw);font-size:14px}
+/* Home */
+.home{padding:clamp(24px,4vw,56px) max(20px,4vw) 60px;max-width:1360px;margin:auto}.home>h2{font-size:clamp(32px,4.4vw,52px);max-width:22ch}.home>p{max-width:62ch;margin-top:12px;font-size:17px}
+.three{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:28px 0}.three button{display:grid;gap:6px;align-content:start;text-align:left;color:#fff;border:0;border-radius:10px;padding:22px;min-height:210px;font-weight:400;background:var(--env)}.three h3{font-size:24px}.three b{font:600 54px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin-top:auto}.three button:hover h3{text-decoration:underline;text-underline-offset:4px}
+.log li{border-top:1px solid var(--line)}.log button{display:grid;grid-template-columns:84px minmax(0,1.1fr) minmax(0,1.4fr);gap:2px 16px;width:100%;text-align:left;border:0;border-radius:0;padding:11px 0;font-weight:400}.log button:hover{background:var(--zone)}.log h2,.home h2.s{font-size:24px;margin-bottom:12px}
+details{border-top:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:600;min-height:44px;padding:10px 0}.key{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+/* Mail */
+.mail{display:grid;grid-template-columns:270px 360px minmax(0,1fr);height:calc(100dvh - var(--top,64px));min-height:440px}.mail>section{overflow-y:auto;border-right:1px solid var(--line)}.mail>section:last-child{border:0}.csmbox{grid-template-columns:360px minmax(0,1fr)}
+.who{background:var(--zone)}.who .f{position:sticky;top:0;background:var(--zone);padding:14px;display:grid;gap:8px;z-index:1}.seg{display:flex;gap:4px}.seg button{flex:1;border-color:var(--line);padding:0 8px;font-size:14px}.seg button[aria-pressed=true]{background:var(--env);border-color:var(--env);color:#fff}
+.pp{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-radius:0;padding:8px 14px;font-weight:400;line-height:1.3;min-height:56px}.pp small,.row small{display:block;font-size:13px;color:var(--soft)}.pp[aria-current=true]{background:var(--env);color:#fff}.pp[aria-current=true] small{color:#e4e8ff}.pp:hover:not([aria-current=true]),.row:hover:not([aria-current=true]){background:light-dark(#dfe6ff,#1d2542)}.pp i{font-style:normal;font-size:13px;font-weight:700;background:var(--env);color:#fff;border-radius:99px;min-width:24px;text-align:center;padding:1px 7px}.pp[aria-current=true] i{background:#fff;color:#0c1024}.grp{padding:14px 14px 4px;font-size:14px;font-weight:600;color:var(--soft)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--env);color:#fff;font-weight:600;font-size:13px}.pp[aria-current=true] .av{background:#fff;color:#0c1024}
+.box .f{position:sticky;top:0;background:var(--bg);padding:14px;border-bottom:1px solid var(--line);z-index:1;display:grid;gap:10px}.box h2{font-size:20px;overflow-wrap:anywhere}.row{display:grid;gap:1px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 14px;font-weight:400;line-height:1.35}.row>span{display:flex;gap:10px;justify-content:space-between}.row>span>span,.row .sn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.new>span,.row.new b{font-weight:700}.row b{font-weight:500}.row.new>span::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--env);align-self:center;margin-right:-3px}.row>span>span{flex:1}.row time{flex:none;font-size:13px;color:var(--soft)}.row[aria-current=true]{background:var(--zone);box-shadow:inset 4px 0 var(--env)}
+.read{padding:22px clamp(18px,3vw,40px) 60px}.read h2{font-size:28px;overflow-wrap:anywhere;margin-bottom:8px}.msg{border-top:1px solid var(--line);padding:16px 0;max-width:76ch}.msg header{all:unset;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center}.msg p.b{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}.msg blockquote{margin:12px 0 0;padding-left:14px;border-left:3px solid var(--line);color:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+form{display:grid;gap:12px;max-width:76ch;border-top:1px solid var(--line);padding-top:16px}.btns{display:flex;flex-wrap:wrap;gap:8px}.empty{padding:40px 14px;color:var(--soft);text-align:center}.back{display:none}
+@media(max-width:1000px){.mail,.csmbox{grid-template-columns:minmax(0,1fr);height:auto}.mail>section{border:0;overflow:visible}.mail[data-pane=who]>:not(.who),.mail[data-pane=box]>:not(.box),.mail[data-pane=read]>:not(.read){display:none}.back{display:inline-flex;align-items:center;margin-bottom:10px}.three{grid-template-columns:minmax(0,1fr)}.three button{min-height:130px}.log button{grid-template-columns:70px minmax(0,1fr)}.log button span:last-child{grid-column:2}.time{margin:0;width:100%}}
+.time small{display:block;font-size:13px;line-height:1.2}.time span{min-width:150px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Calendar */
+.calbox{grid-template-columns:minmax(0,1fr)}.cal li{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:6px 16px;border-top:1px solid var(--line);padding:14px 0;max-width:82ch}.cal time{font-weight:600}.cal h3{margin-top:28px}
+@media(max-width:600px){.cal li{grid-template-columns:76px minmax(0,1fr)}.cal li .tag{grid-column:2}}
+/* Shift */
+.shiftbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end;margin:26px 0 14px;max-width:860px}.shiftbox .main{font-size:18px;min-height:50px}.shiftbox select{min-height:50px}.sw{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin-top:18px;cursor:pointer}.sw input{width:22px;min-height:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--link)}.sw small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.sum{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px}.sum b{display:block;font:600 40px/1.1 "Space Grotesk",sans-serif}
+/* Test */
+.testrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--zone);border-radius:10px;padding:20px 22px;margin:0 0 34px}.testrow:has(+.testrow){margin-bottom:12px}.testrow h2{font-size:22px;margin-bottom:4px}
+.exam{max-width:940px}.exam>p{margin-top:12px}progress{display:block;width:100%;height:14px;margin:24px 0;accent-color:var(--link)}.goals{font-size:17px;margin:26px 0 12px}.goals td,.goals th{padding:12px 14px 12px 0}.goals th{font-size:14px;color:var(--soft);font-weight:500}.good{color:light-dark(#17683a,#7fd6a2);font-weight:600}.exam h2.s{margin:40px 0 4px}
+.cards button[aria-pressed=true]{background:var(--ink,#10233f);color:var(--paper,#fff);border-color:transparent}
+.cards>li{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:8px;justify-items:start}.cards .q{font-size:17px;max-width:70ch;overflow-wrap:anywhere}.cards dl{display:flex;flex-wrap:wrap;gap:8px 40px;margin:4px 0}.cards dt{font-size:13px;color:var(--soft)}.cards dd{margin:0;font-weight:600}
+@media(max-width:600px){.goals{font-size:15px}.goals td,.goals th{padding-right:8px}}
+/* Salesforce */
+.sfb{background:light-dark(#f3f3f3,#10131c)}.apps{display:flex;gap:4px;padding:10px max(20px,2vw);border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}.apps button{border-color:var(--line)}.apps button[aria-pressed=true]{background:var(--env);border-color:var(--env);color:#fff}.apps span{margin-left:10px}
+.tag{font-size:13px;font-weight:600;white-space:nowrap}.tag::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--dot,#7a7f95)}.s-New{--dot:#c77700}.s-Waiting{--dot:#7a7f95}.s-In{--dot:#1240e0}.s-Solved,.s-Closed{--dot:#1b8a4b}
+.steps{display:flex;margin:18px 0;padding:0;list-style:none;max-width:76ch}.steps li{flex:1;padding:9px 6px 9px 18px;font-size:13px;font-weight:600;background:var(--zone);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-right:-6px;text-align:center;line-height:1.2;display:grid;place-items:center}.steps .on{background:#1b8a4b;color:#fff}.steps .at{background:var(--env);color:#fff}
+.fa{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 20px;margin:0 0 20px;max-width:76ch}.fa dt{font-size:13px;color:var(--soft)}.fa dd{margin:0;font-weight:600}.nt{background:light-dark(#fff6dc,#332a12);border-radius:8px;padding:12px 14px;margin:12px 0;max-width:76ch}.nt p{overflow-wrap:anywhere}.read h3{font-size:19px;margin:22px 0 4px}
+#desk{display:block;width:100%;border:0;height:calc(100dvh - var(--top,64px))}#look{display:none;border-color:#fff8;color:#fff;font-size:14px;min-height:36px;padding:0 12px}[data-env=desk] #look{display:block}[data-env=desk] header{background:light-dark(#15201e,#0a0f0e)}[data-env=desk] .bar{border-bottom:1px solid #ffffff1f}#desk.off{position:fixed;left:-300vw;top:0;width:100vw;height:100vh;visibility:hidden}.time select{width:auto;color:#0c1024;background:#fff;border-color:#fff;padding:0 4px;font-size:14px;font-weight:600}.time .ghost{background:none;color:#fff}.steps5{padding:0;margin:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+@media(max-width:1000px){.steps li{font-size:0;padding:8px 4px 8px 12px;min-height:28px}.steps .at{font-size:12px;flex:3}}
+</style></head><body data-env="home">
+<header><div class="bar"><h1><button id="home" data-env="home">Virtual company</button></h1><nav id="nav" aria-label="Environments"></nav><button id="look"></button><div class="time" id="time"></div></div></header>
+<p id="note" role="status" hidden></p>
+<main id="view"><p class="empty">Opening the virtual company.</p></main>
+<iframe id="desk" class="off" title="Your request desk, live" aria-hidden="true" tabindex="-1"></iframe>
+<script src="people.js"></script><script src="problems.js"></script><script src="exam.js"></script><script src="engine.js"></script><script src="check.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), P = People, E = Engine, KEY = "virtual-company-1", esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`, ini = n => n.split(" ").map(x => x[0]).join("").slice(0, 2).toUpperCase(), envName = { home: "Overview", customers: "Customers", departments: "Departments", csm: "CSM", desk: "Your desk", exam: "Test the AI", shift: "" };
+let W = E.fresh(), V = { env: "home", who: "", box: "in", th: "", find: "", only: false, mode: "", pane: "who", app: "mail", k: "", all: false }, db = null, sample = null, me = "", full = "", busy = false, ai = true, note = "", ready = false, drafts = {}, last = [], acts = [], deskOk = false;
+const nameOf = p => p.id === "csm" ? me || "You" : p.name, whoIs = id => P.all[id] || { id, name: String(id || "Unknown sender"), team: "Not in the directory" }, when = t => E.dayNo(t) === E.dayNo(W.t) ? E.clock(t) : `${E.dayName(t).slice(0, 3)} ${E.dateOf(t).replace(/^(\w{3})\w*/, "$1")}`;
+// ---- Mailboxes. A person sees only what they sent or received
+const mine = id => W.mails.filter(m => !m.ch && (m.from === id || m.to === id)), isNew = (m, id) => m.to === id && !W.seen[m.id];
+const news = id => new Set(W.mails.filter(m => isNew(m, id)).map(m => m.th)).size;
+function threads(id, box) { const g = new Map(); for (const m of mine(id)) { if (!g.has(m.th)) g.set(m.th, []); g.get(m.th).push(m); } return [...g].map(([th, ms]) => ({ th, ms, last: (box === "out" ? ms.filter(m => m.from === id) : ms.filter(m => m.to === id)).at(-1) })).filter(x => x.last).sort((a, b) => b.last.t - a.last.t || (a.last.id < b.last.id ? 1 : -1)); }
+// ---- Storage: a shared database, so several windows show the same world. Without it, this browser keeps the world
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(W)); } catch { } };
+const state = () => ({ run: W.run, t: W.t, on: W.on, n: W.n, rng: W.rng, q: W.q, seen: W.seen, meets: W.meets, rush: W.rush, again: W.again, helper: W.helper, shift: W.shift, rep: W.rep, hr: W.hr ?? -1 });
+let saved = {}, waiting = null, chain = Promise.resolve();
+const save = () => { keep(); return chain = chain.then(saveNow); };
+async function saveNow() {
+  if (!db) return;
+  const now = { "world/state": state() }; for (const m of W.mails) now[`mails/${m.id}`] = { ...m, run: W.run }; for (const p of W.probs) now[`problems/${p.id}`] = { ...p, run: W.run }; for (const k of W.cases) now[`tickets/${k.id}`] = { ...k, run: W.run };
+  const todo = Object.entries(now).filter(([k, v]) => saved[k] !== JSON.stringify(v));
+  todo.sort(([a], [b]) => (a === "world/state") - (b === "world/state"));
+  try { while (todo.length) await Promise.all(todo.splice(0, 6).map(async ([k, v]) => { const j = JSON.stringify(v); await db.doc(k).set(JSON.parse(j)); saved[k] = j; })); }
+  catch { note = "The world could not be saved for other windows. It is kept in this browser."; draw(); }
+}
+const snap = {}; function incoming() {
+  if (sh || ending) { waiting = true; return; } if (!snap.world || !snap.mails || !snap.problems || !snap.tickets) return;
+  const s = snap.world.state; if (!s) { if (!ready) { ready = true; draw(); } return; }
+  const of = c => Object.values(snap[c]).filter(x => x.run === s.run).map(({ run, ...x }) => JSON.parse(JSON.stringify(x))), a = of("mails").sort((x, y) => x.id < y.id ? -1 : 1);
+  if (ready && s.run === W.run && a.length < W.mails.length) return;
+  const old = W.run, n = W.mails.length; W = { ...E.fresh(), ...JSON.parse(JSON.stringify(s)), mails: a, probs: of("problems").sort((x, y) => x.t0 - y.t0 || (x.id < y.id ? -1 : 1)), cases: of("tickets").sort((x, y) => x.no < y.no ? -1 : 1) }; if (old !== W.run) { V.th = ""; V.mode = ""; }
+  for (const m of W.mails) saved[`mails/${m.id}`] = JSON.stringify({ ...m, run: W.run }); for (const p of W.probs) saved[`problems/${p.id}`] = JSON.stringify({ ...p, run: W.run }); for (const k of W.cases) saved[`tickets/${k.id}`] = JSON.stringify({ ...k, run: W.run }); saved["world/state"] = JSON.stringify(state());
+  keep(); ready = true; draw(); follow();
+}
+// ---- Claude plays the customers and the departments
+const errors = { not_granted: "Claude wasn't allowed to write, so prepared texts are used. Reload the page to be asked again.", rate_limited: "Claude is busy or your usage limit is reached, so prepared texts are used for now.", session_expired: "Sign in to Claude again. Prepared texts are used for now.", sampling_disabled: "Claude isn't available on this account, so prepared texts are used." };
+async function write(j) {
+  if (!sample || !ai) return "";
+  try { const a = await sample.json(E.prompt(W, j, me || "the customer success manager"), { cache: false }); return a?.body || ""; }
+  catch (e) { if (errors[e?.code]) { ai = false; note = errors[e.code]; } return ""; }
+}
+// ---- A shift. The clock runs by itself from 8:00 AM to 6:00 PM. Every email, ticket and call has its own minute
+// sh = the shift that runs in this window. The world remembers that a shift is open, so it can go on after a reload
+let sh = null, day = { busy: false, ms: 2000 }, wait = "", ending = false, seq = 0, unread = [], saveT = 0;
+const speeds = [[4000, "Calm, about 40 minutes"], [2000, "Normal, about 20 minutes"], [1000, "Fast, about 10 minutes"]], running = () => !!sh && !sh.pause;
+const limit = (x, ms) => Promise.race([x, new Promise(r => setTimeout(r, ms, ""))]), saveSoon = () => { if (!saveT) saveT = setTimeout(() => { saveT = 0; save(); }, 1500); };
+function startShift() {
+  if (sh || ending || !ready) return; lead = true; note = "";
+  if (!W.shift) { if (W.on) W.t = (E.dayNo(W.t) + 1) * E.DAY + E.OPEN; W.shift = { from: W.t, n: W.probs.length, m: W.mails.length, busy: day.busy, fixes: (deskState?.learn?.fixes || []).filter(f => !f.ex).length }; W.hr = -1; W.rush = day.busy ? BUSY : 0; W.rep = null; }
+  sh = { jobs: [], pause: false }; draw(); save(); tick();
+}
+const pauseShift = () => { if (!sh) return; clearTimeout(sh.next); sh.pause = !sh.pause; if (sh.pause) { wait = ""; save(); } draw(); if (!sh.pause) tick(); };
+const setWait = t => { if (wait === t) return; wait = t; time(); };
+function planHour() {
+  W.hr = Math.floor(W.t / 60); ai = true; const me1 = sh, jobs = E.plan(W, 59); sh.jobs = [...jobs]; let i = 0;
+  const work = async () => { while (i < jobs.length && sh === me1) { const j = jobs[i++]; let x = ""; try { x = E.check({ body: await limit(write(j), 60000) }); } catch { } j.text = x; } };
+  for (let n = 0; n < 4; n++) work();
+}
+function tick() {
+  if (!running()) return; const me1 = sh, again = ms => { me1.next = setTimeout(() => sh === me1 && tick(), ms); };
+  if (W.hr !== Math.floor(W.t / 60)) planHour();
+  // The clock waits while somebody is still writing, or while the desk is still reading what came in more than 15 minutes ago
+  const j = sh.jobs[0], late = sh.jobs.find(x => x.at <= W.t && x.text == null);
+  if (late) { setWait(late.from === "csm" || late.call || P.all[late.from].env !== "customers" ? "A colleague is writing" : "A customer is writing"); return again(250); }
+  if (unread[0] && W.t - unread[0].t >= 15 && Date.now() - unread[0].at < 180000) { setWait("Your desk is reading"); return again(250); }
+  setWait("");
+  if (j && j.at <= W.t) {
+    sh.jobs.shift(); if (E.still(W, j)) { const m = E.release(W, j, j.text); last = [m, ...last].slice(0, 12); if (sample && m.by === "prepared" && !note) note = "Claude could not write every email, so some prepared texts are used."; calm(); feed(); saveSoon(); }
+    return again(Math.min(300, day.ms));
+  }
+  W.t++; if (W.t % E.DAY >= E.CLOSE) return void endShift(); clockNow(); if (W.t % 15 === 0) { feed(); saveSoon(); } again(day.ms);
+}
+// Everybody stops. The desk reads the last messages, and then the check begins
+async function endShift() {
+  if (!W.shift || ending) return; if (sh) { clearTimeout(sh.next); sh = null; } lead = ending = true; wait = ""; V = { ...V, env: "shift", th: "", k: "", who: "", mode: "" }; draw(); scrollTo(0, 0);
+  const t0 = Date.now(); feed(); while (deskOk && (unread.length || deskAt < W.t) && Date.now() - t0 < 180000) await new Promise(r => setTimeout(r, 200));
+  await new Promise(r => setTimeout(r, 700)); W.rep = Check.shift(W, deskState, deskOk && !unread.length); W.shift = null; W.rush = 0; ending = false; draw(); clearTimeout(saveT); saveT = 0; await save(); if (waiting) { waiting = null; incoming(); }
+}
+const clockNow = () => { const c = $("clock"); if (c) c.textContent = E.clock(W.t); };
+// ---- The desk's saved state, for the check and for what the CSM corrected
+let deskState = null, deskAt = -1; const flat = s => String(s || "").replace(/\s+/g, " ").trim();
+function learned(json) {
+  try { deskState = JSON.parse(json); } catch { return; } if (!W.shift || !lead) return;
+  const all = (deskState.learn?.fixes || []).filter(f => !f.ex); for (const f of all.slice(W.shift.fixes)) {
+    const x = flat(f.text).slice(0, 60), p = x.length > 10 && W.probs.find(p => W.mails.some(m => m.p === p.id && m.from === p.c && flat(m.body).includes(x)) || W.cases.some(k => k.id === p.k && k.log.some(l => flat(l.text).includes(x)))); if (!p) continue;
+    const old = W.again.find(a => a.of === p.id) || (W.again.push({ of: p.id, type: p.type, at: W.t }), W.again.at(-1)); old[f.field] = f.to; old.why = f.why || old.why || "";
+  } W.shift.fixes = Math.max(W.shift.fixes, all.length);
+}
+// ---- The live connection to the desk. Only what a mailbox and Salesforce would show goes over: no answer key, and nothing about who wrote the text
+const toDesk = m => $("desk").contentWindow?.postMessage(m, "*");
+// The lock: the desk reads only these accounts, the CSM's and the departments'. It can never open a customer's account
+const deskReads = new Set(["csm", ...P.staff.map(s => s.id)]);
+const feedOf = () => ({ run: W.run, t: W.t, mails: W.mails.filter(m => deskReads.has(m.from) || deskReads.has(m.to)).map(({ id, th, ref, from, to, subject, body, t, ch, rid }) => ({ id, th, ref, from, to, subject, body, t, ch, rid })), cases: W.cases.map(({ idle, ...k }) => k), meets: W.meets.map(({ other, late, ...v }) => v) });
+const feed = () => { if (!deskOk || !ready || !inited) return; unread.push({ seq: ++seq, t: W.t, at: Date.now() }); toDesk({ world: "feed", feed: { ...JSON.parse(JSON.stringify(feedOf())), seq } }); };
+// One stored document holds at most 256 KB, so a big desk is kept in several parts. All parts of one save carry the same stamp
+const PART = 90000, deskDoc = () => { const d = snap.desk?.main; if (!d || !d.parts) return d; const a = Array.from({ length: d.parts }, (_, i) => snap.desk[`part${i}`]); return a.every(x => x?.stamp === d.stamp) ? { run: d.run, t: d.t, json: a.map(x => x.text).join("") } : null; };
+async function saveDesk(x) {
+  if (x.json.length <= PART) return db.doc("desk/main").set(x); const stamp = Date.now().toString(36), parts = Math.ceil(x.json.length / PART);
+  for (let i = 0; i < parts; i++) await db.doc(`desk/part${i}`).set({ stamp, text: x.json.slice(i * PART, (i + 1) * PART) }); return db.doc("desk/main").set({ run: x.run, t: x.t, stamp, parts });
+}
+let inited = false, lead = false, lastJson = ""; const DK = "virtual-company-desk-1";
+function initDesk() {
+  if (!deskOk || !ready || !booted) return; if (inited) return; inited = true;
+  let x = null; try { x = JSON.parse(localStorage.getItem(DK)); } catch { } const d = deskDoc(); if (d && d.run === W.run && !(x?.run === W.run && x.t >= d.t)) x = d; if (x?.run === W.run) try { deskState = JSON.parse(x.json); } catch { }
+  toDesk({ world: "init", name: me, full, ai: !!sample, state: x?.run === W.run ? x.json : null, feed: JSON.parse(JSON.stringify(feedOf())) }); if (V.env === "desk") toDesk({ world: "show" });
+}
+// Two looks for the same desk: desk/new.html and desk/index.html. Both read and save the same desk, so nothing is lost when you switch
+const LK = "virtual-company-look"; let look = "new"; try { if (localStorage.getItem(LK) === "old") look = "old"; } catch { }
+const openDesk = () => { deskOk = inited = false; unread = []; $("desk").src = look === "old" ? "desk/index.html" : "desk/new.html"; $("look").textContent = look === "old" ? "See the new look" : "See the old look"; };
+// The desk saves half a second after a change, so the switch waits for that
+$("look").onclick = () => { if (ending || $("look").disabled) return; $("look").disabled = true; setTimeout(() => { look = look === "old" ? "new" : "old"; try { localStorage.setItem(LK, look); } catch { } openDesk(); $("look").disabled = false; }, 700); };
+let deskT = 0, saving = Promise.resolve(); addEventListener("message", async e => {
+  const d = e.data; if (e.source !== $("desk").contentWindow || !d?.desk) return;
+  if (d.ready) { deskOk = true; inited = false; initDesk(); if (V.env === "exam") draw(); }
+  else if (d.ask) { try { if (!sample) throw { code: "sampling_disabled" }; toDesk({ world: "answer", id: d.ask, value: await sample.json(String(d.prompt), { cache: false }) }); } catch (x) { toDesk({ world: "answer", id: d.ask, error: x?.code || "failed" }); } }
+  else if (d.save) { if (d.run !== W.run) return; const x = { run: d.run, t: d.t || 0, json: d.save }; deskAt = x.t; learned(d.save); try { localStorage.setItem(DK, JSON.stringify(x)); } catch { } clearTimeout(deskT); if (db && lead) deskT = setTimeout(() => { if (x.run !== W.run) return; lastJson = x.json; saving = saving.then(() => saveDesk(x)).catch(() => { }); }, 3000); }
+  else if (d.caught) unread = unread.filter(x => x.seq > d.caught);
+  else if (d.tried) tried[d.tried]?.(d);
+  else if (d.act) { acts.push(d); doActs(); }
+});
+// Another window moved the world on: take over what its desk has read, so Claude doesn't read the same emails twice
+let waitT = 0; function follow() {
+  const d = deskDoc(); if (!inited) return snap.desk && initDesk(); if (sh || ending || !d || d.json === lastJson || d.run !== W.run || d.t < W.t) { clearTimeout(waitT); if (!lead) waitT = setTimeout(feed, W.on ? 45000 : 0); return; }
+  clearTimeout(waitT); lead = false; lastJson = d.json; toDesk({ world: "init", name: me, full, ai: !!sample, state: d.json, feed: JSON.parse(JSON.stringify(feedOf())) });
+}
+// What the CSM did on the desk happens in the virtual company too
+function doActs() {
+  if (!acts.length) return; lead = true; for (const a of acts.splice(0)) {
+    // A message to a customer carries its own number and the customer it belongs to. Only that customer's mailbox takes it, once, and Desk hears about both outcomes
+    if (a.act === "mail" && (a.rid || !P.all[a.to] || P.all[a.to].env === "customers") && (!a.rid || P.all[a.to]?.env !== "customers" || a.to !== a.c)) { if (a.rid) toDesk({ world: "mailed", rid: a.rid, error: "This person has no mailbox at this customer." }); }
+    else if (a.act === "mailfind") { const ok = W.mails.some(m => m.rid === a.rid); toDesk({ world: "mailed", rid: a.rid, ...(ok ? { ok } : { missing: true }) }); }
+    else if (a.act === "mail" && a.rid && W.mails.some(m => m.rid === a.rid)) toDesk({ world: "mailed", rid: a.rid, ok: true });
+    else if (a.act === "mail") { const own = th => { const x = E.thread(W, th); return x.length && !x[0].ch && x.some(m => m.from === a.to) && x.some(m => m.to === "csm" || m.from === "csm"); }, th = (a.ths || []).find(own), quote = (a.ths || []).find(t => E.thread(W, t).length); E.csmSends(W, th ? { to: a.to, th, body: a.body, rid: a.rid } : { to: a.to, body: a.body, subject: `About: ${a.title}`, quote, rid: a.rid }); if (a.rid) toDesk({ world: "mailed", rid: a.rid, ok: true }); }
+    else if (a.act === "meet") E.meet(W, a.x);
+    else if (a.act === "ticket") { const x = a.x; let k = null, error = ""; try { k = E.ticket(W, { ...x, k: x.k, team: x.team || undefined }); } catch (e) { console.error(e); error = "Salesforce could not save the ticket."; } if (x.op) toDesk({ world: "done", op: x.op, ...(k ? { k: k.id, no: k.no, c: k.c } : { error: error || "Salesforce refused the ticket, because something was missing." }) }); }
+    // The desk isn't sure whether a ticket was opened, and asks by the number of the approval
+    else if (a.act === "find") { const k = W.cases.find(x => x.ops?.includes(a.op)); toDesk({ world: "done", op: a.op, ...(k ? { k: k.id, no: k.no, c: k.c } : { missing: true }) }); }
+  }
+  draw(); feed(); save();
+}
+// ---- The exam: the desk's AI reads 50 fixed messages, and the answers are compared with the answer key
+const tried = {}, EX = "virtual-company-exam-1"; let exam = { set: Exam.no, a: {}, ok: {} }, run = null;
+// A result of the first test stays visible next to the new one
+const examFrom = x => x.set === Exam.no ? x : { set: Exam.no, at: x.at, a: {}, ok: {}, first: { a: x.a || {}, ok: x.ok || {}, at: x.at } };
+const askDesk = x => new Promise(ok => { const late = setTimeout(() => done({ error: "late" }), 90000), done = d => { clearTimeout(late); delete tried[x.id]; ok(d); }; tried[x.id] = done; toDesk({ world: "exam", x: { id: x.id, c: x.c, via: Exam.via(x), text: x.text, open: x.open } }); });
+const keepExam = () => { try { localStorage.setItem(EX, JSON.stringify(exam)); } catch { } if (db) db.doc("exam/last").set(JSON.parse(JSON.stringify(exam))).catch(() => { }); };
+async function startExam() {
+  if (run || !deskOk || !sample) return; if (running()) pauseShift(); const old = scoreOf(exam), me1 = run = { a: {}, n: 0, stop: false, why: "" }, todo = [...Exam.list]; draw();
+  await Promise.all([0, 1, 2, 3].map(async () => {
+    while (todo.length && !me1.stop) {
+      const x = todo.shift(); let d = await askDesk(x); if (d.error && !errors[d.error] && !me1.stop) d = await askDesk(x);
+      if (me1.stop) return; if (d.error) { me1.stop = true; me1.why = examErrors[d.error] || "Claude didn't answer, so the test stopped. Try it again in a minute."; return; }
+      me1.a[x.id] = d.a ? { kind: d.a.kind, sure: d.a.sure, match: d.a.match || "", team: d.a.team, level: d.a.level, title: d.a.title } : { bad: true }; me1.n++; if (V.env === "exam") draw();
+    }
+  }));
+  run = null; if (me1.n) { exam = { set: Exam.no, at: Date.now(), a: me1.a, ...(exam.first ? { first: exam.first } : {}), ok: exam.ok || {}, ...(old.n === 50 ? { before: old.right } : exam.before != null ? { before: exam.before } : {}) }; keepExam(); } exam.why = me1.why; draw();
+}
+const examErrors = { not_granted: "Claude wasn't allowed to read the messages. Reload the page to be asked again.", rate_limited: "Claude is busy or your usage limit is reached, so the test stopped. Try it again later.", session_expired: "Sign in to Claude again, then start the test.", sampling_disabled: "Claude isn't available on this account, so the test can't run." };
+const signOf = (x, a) => [x.id, a.kind, a.sure, a.match, a.team, a.level].join("|");
+const gradeOf = (e, x) => { const a = e.a?.[x.id]; if (!a) return null; const g = Exam.grade(x, a); if (a.bad) for (const k in g) g[k] = false; if (e.ok?.[signOf(x, a)]) for (const k in g) g[k] = true; return g; };
+const scoreOf = (e, list = Exam.list) => { const by = {}; let n = 0, right = 0; for (const x of list) { const g = gradeOf(e, x); if (!g) continue; n++; if (Object.values(g).every(Boolean)) right++; for (const k in g) { by[k] ||= [0, 0]; by[k][1]++; if (g[k]) by[k][0]++; } } return { n, right, by }; };
+const saysAI = (x, a) => a.bad ? "No usable answer" : x.kind === "none" ? a.kind === "Nothing" ? "Nothing to do" : a.kind === "Meeting" ? "A meeting" : `Ticket for ${teamName(a.team)}` : !x.sure ? a.sure ? `Didn't ask. Sent to ${teamName(a.team)}` : "Asks for details" : [x.open.length ? a.match ? `Same problem as "${x.open.find(o => o.id === a.match)?.title}"` : "A new problem" : "", x.match ? "" : a.kind === "Nothing" ? "Nothing to do" : a.kind === "Meeting" ? "A meeting" : `${teamName(a.team)}, ${a.level}`].filter(Boolean).join(". ");
+const teamName = t => t === "You" ? "the CSM" : t, orOf = a => a.length > 1 ? `${a.slice(0, -1).join(", ")} or ${a.at(-1)}` : a[0];
+const saysKey = x => x.kind === "none" ? "No ticket" : !x.sure ? "Ask for details first" : [x.open.length ? x.match ? `Same problem as "${x.open.find(o => o.id === x.match).title}"` : "A new problem" : "", x.match ? "" : `${orOf(x.team.map(teamName))}, ${orOf(x.level)}`].filter(Boolean).join(". ");
+const up = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function examScreen() {
+  const f = exam.first && scoreOf(exam.first, Exam.first), one = f?.n ? `Test 1, with other messages: ${f.right} of ${f.n} right. ` : "";
+  const s = scoreOf(exam), can = deskOk && sample, start = t => `<div class="btns" style="margin-top:20px"><button class="main" id="examGo" ${can ? "" : "disabled"}>${t}</button></div>${can ? "" : `<p class="small soft" style="margin-top:8px">${booted && !sample ? "Claude can't answer here, so the test can't run." : "Your desk is still loading."}</p>`}`, why = exam.why ? `<p class="warn" role="status">${esc(exam.why)}</p>` : "";
+  if (run) return `<div class="home exam"><h2 role="status">${run.n} of 50 messages read</h2><p>The AI reads them the same way as for your desk. Keep this page open.</p><progress max="50" value="${run.n}" aria-label="Messages read"></progress><div class="btns"><button id="examStop">Stop the test</button></div></div>`;
+  if (!s.n) return `<div class="home exam"><h2>${f?.n ? "Has the AI learned your rules?" : "Can the AI read your customers right?"}</h2><p>${f?.n ? "This is test 2, with 50 messages the AI has never seen. " : ""}The AI reads 50 invented customer messages, the same way as for your desk. For each one, the right answer is already written down. Then you see its score and every mistake.</p>${why}${one ? `<p><b>${one}</b></p>` : ""}<p class="small soft">It uses your Claude usage for 50 short answers. Your virtual company stays as it is.</p>${start(f?.n ? "Start test 2" : "Test the AI")}</div>`;
+  const rows = Exam.list.filter(x => exam.a[x.id]).map(x => { const g = gradeOf(exam, x), a = exam.a[x.id]; return { x, a, bad: !Object.values(g).every(Boolean), mine: exam.ok?.[signOf(x, a)] }; }), bad = rows.filter(r => r.bad), good = rows.filter(r => !r.bad), extra = rows.filter(({ x, a }) => x.kind === "work" && x.sure && !x.match && a.sure === false).length;
+  const card = ({ x, a, bad, mine }) => `<li><p class="q">${esc(x.text)}</p><p class="small soft">${esc(P.all[x.c].name)}, ${esc(P.all[x.c].company)}. ${x.to === "csm" ? "Written to you" : `Written to ${x.to}`}.${x.open.length ? ` Already open: ${esc(x.open.map(o => `"${o.title}"`).join(" and "))}.` : ""}</p><dl><div><dt>The AI</dt><dd class="${bad ? "warn" : ""}">${esc(up(saysAI(x, a)))}</dd></div><div><dt>Right answer</dt><dd>${esc(up(saysKey(x)))}</dd></div></dl>${bad && !a.bad ? `<button data-agree="${x.id}">The AI was right</button>` : mine ? `<p class="small soft">You said the AI was right. <button class="link" data-agree="${x.id}">Undo</button></p>` : ""}</li>`;
+  return `<div class="home exam"><h2>${s.right} of ${s.n} messages right</h2><p>${s.n < 50 ? "The test was stopped early. " : ""}${exam.before != null ? `The time before it was ${exam.before} of 50. ` : ""}${one}Tested on ${new Date(exam.at).toLocaleString("en-US", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" })}.</p>${why}
+  <table class="goals"><tr><th>What we test</th><th>Right</th><th>Goal</th><th></th></tr>${Exam.goals.filter(([k]) => s.by[k]).map(([k, t, need]) => { const [r, n] = s.by[k], ok = r * 100 >= need * n - 1e-9; return `<tr><td>${t}</td><td><b>${r} of ${n}</b></td><td>${Math.ceil(need * n / 100 - 1e-9)}</td><td class="${ok ? "good" : "warn"}">${ok ? "Reached" : "Not reached"}</td></tr>`; }).join("")}</table>
+  ${extra ? `<p class="small soft">In ${plural(extra, "clear message")} the AI also wanted to ask for more details first. That isn't counted as a mistake.</p>` : ""}${start("Test again")}
+  ${bad.length ? `<h2 class="s">What it got wrong (${bad.length})</h2><ul class="cards">${bad.map(card).join("")}</ul>` : '<h2 class="s">No mistakes left.</h2>'}
+  ${good.length ? `<details ${V.good ? "open" : ""} id="goodones"><summary>What it got right (${good.length})</summary><ul class="cards">${good.map(card).join("")}</ul></details>` : ""}</div>`;
+}
+let sure = 0; async function startOver() {
+  if (Date.now() - sure > 5000) { sure = Date.now(); draw(); setTimeout(draw, 5100); return; } sure = 0; lead = true;
+  const old = Object.keys(saved).filter(k => k !== "world/state"); const h = W.helper; W = E.fresh(); W.helper = h; W.run += Date.now().toString(36); saved = {}; last = []; clearTimeout(sh?.next); sh = null; acts = []; drafts = {}; note = ""; V = { ...V, env: "home", th: "", who: "", mode: "", k: "" }; deskAt = -1; unread = []; deskState = null; draw(); feed(); await save();
+  if (db) for (const k of old) if (!saved[k]) await db.doc(k).delete().catch(() => { });
+}
+// ---- Screens
+const av = p => `<span class="av" aria-hidden="true">${esc(ini(nameOf(p) === "You" ? "Y U" : nameOf(p)))}</span>`;
+const BUSY = 25, short = t => `${E.dayName(t).slice(0, 3)}, ${E.dateOf(t).replace("January", "Jan").replace("February", "Feb")}`;
+// The buttons at the top stay the same elements while the shift runs, so a click is never lost
+const same = (box, html) => { if (box.dataset.html === html) return; const a = document.createElement("div"); a.innerHTML = html; const f = document.activeElement?.id; const old = [...box.children], now = [...a.children];
+  if (old.length === now.length && now.every((x, i) => x.tagName === old[i].tagName && x.id === old[i].id && x.dataset.env === old[i].dataset.env)) now.forEach((x, i) => { if (old[i].innerHTML !== x.innerHTML) old[i].innerHTML = x.innerHTML; old[i].className = x.className; old[i].disabled = x.disabled; for (const k of ["aria-current"]) x.hasAttribute(k) ? old[i].setAttribute(k, x.getAttribute(k)) : old[i].removeAttribute(k); });
+  else { box.replaceChildren(...now); if (f && box.querySelector(`#${f}`)) box.querySelector(`#${f}`).focus(); } box.dataset.html = html; };
+function time() {
+  same($("nav"), Object.entries(envName).filter(([, n]) => n && n !== "Overview").map(([k, n]) => `<button data-env="${k}" ${V.env === k ? 'aria-current="page"' : ""}>${n}${k === "csm" && news("csm") ? ` (${news("csm")})` : ""}</button>`).join(""));
+  same($("time"), `${W.shift || W.on ? `<span><b id="clock">${E.clock(W.t)}</b> ${short(W.t)}${wait || sh?.pause ? `<small>${wait || "Paused"}</small>` : ""}</span>` : ""}${ending ? "<span>The shift is over</span>" : W.shift ? `<button id="pause" class="${sh ? "ghost" : ""}">${!sh ? "Continue the shift" : sh.pause ? "Continue" : "Pause"}</button><button id="end">End shift</button>` : `<button id="start" ${ready ? "" : "disabled"}>Start shift</button>`}`);
+}
+// New mail redraws the page, but not while somebody is writing, choosing or pressing a button
+let down = false, dirty = false; const calm = () => { if (["desk", "exam", "shift"].includes(V.env)) return time(); if (down || document.activeElement?.closest("#view form, #view .shiftbox, #find")) { dirty = true; return time(); } dirty = false; draw(); };
+addEventListener("pointerdown", () => { down = true; }, true); for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, () => setTimeout(() => { down = false; if (dirty) calm(); }), true); addEventListener("focusout", () => setTimeout(() => { if (dirty) calm(); }));
+const logRow = m => `<li><button ${m.call ? `data-call="${m.call}"` : `data-open="${m.id}"`}><span class="soft">${when(m.t)}</span><span><b>${esc(nameOf(whoIs(m.from)))}</b> to <b>${esc(nameOf(whoIs(m.to)))}</b>${m.call ? " by phone" : m.ch ? " on a ticket" : ""}${m.auto ? ' <span class="small soft">Answered by AI</span>' : ""}<br><span class="small soft">${esc(whoIs(m.from).company || whoIs(m.from).team)}</span></span><span>${esc(m.subject)}</span></button></li>`;
+function home() {
+  const o = E.open(W).filter(p => p.mode !== "open"), c = o.length, d = o.filter(p => P.all[p.ball]?.env === "departments").length, n = news("csm"), calls = W.cases.filter(k => k.origin === "Phone" && k.log[0]).map(k => ({ t: k.t, from: k.c, to: k.log[0].who, subject: k.subject, call: k.id })), log = [...W.mails, ...calls].sort((a, b) => b.t - a.t || ((a.id || "") < (b.id || "") ? 1 : -1)).slice(0, 12);
+  const pick = (id, a, now) => `<select id="${id}">${a.map(([v, t]) => `<option value="${v}" ${v === now ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+  return `<div class="home"><h2>${W.shift ? c ? `${c} of 50 customers ${c === 1 ? "has" : "have"} an open problem.` : "The shift has started." : "Start the shift, and the company goes to work."}</h2>
+  <p>${W.shift ? `${W.shift.busy ? "This is a busy day. " : ""}Customers write and call, and the departments answer and work on the tickets. Work on <b>Your desk</b>, or open a mailbox to read along.` : "Customers write emails, open tickets and call. The departments answer and solve the problems. You work as the customer success manager on <b>Your desk</b>. At the end you see if everything reached it."}</p>
+  ${W.shift || ending ? "" : `<section class="shiftbox"><label for="kind">What kind of day?${pick("kind", [["", "A normal day, 5 to 10"], ["1", "A busy day, 25 problems"]], day.busy ? "1" : "")}</label><label for="speed">How fast?${pick("speed", speeds, day.ms)}</label><button class="main" id="start2" ${ready ? "" : "disabled"}>Start shift</button></section>`}
+  <label class="sw"><input type="checkbox" id="helper" ${W.helper ? "checked" : ""}><span>AI answers my normal emails<small>Only thank-yous and short notes where nothing has to be done. It never creates a ticket or answers a complaint.</small></span></label>
+  ${W.rep ? `<section class="testrow" style="margin-top:28px"><div><h2>Last shift: ${W.rep.on} of ${W.rep.all} problems on your desk</h2><p class="soft">${short(W.rep.to)}. See what came in, what is still open and what the AI got wrong.</p></div><button class="main" data-env="shift">See the check</button></section>` : ""}
+  <div class="three"><button data-env="customers"><h3>Customers</h3><span>One contact person at each of 50 companies. Read along in their email and tickets.</span><b>${c}</b><span>with an open problem</span></button><button data-env="departments"><h3>Departments</h3><span>${P.staff.length} colleagues who answer, pass on and solve the tickets.</span><b>${d}</b><span>${d === 1 ? "problem" : "problems"} on their desk</span></button><button data-env="csm"><h3>CSM</h3><span>This is you. Read your inbox, answer customers and ask departments.</span><b>${n}</b><span>unread in your inbox</span></button></div>
+  <section class="testrow"><div><h2>Can the AI read your customers right?</h2><p class="soft">${run ? `${run.n} of 50 messages read.` : scoreOf(exam).n ? `Last test: ${scoreOf(exam).right} of ${scoreOf(exam).n} messages right.` : exam.first ? "Test 2 is ready, with 50 new messages." : "It reads 50 messages, and you see its score and every mistake."}</p></div><button class="main" data-env="exam">${run || scoreOf(exam).n ? "See the score" : "Test the AI"}</button></section>
+  <section class="log"><h2>What happened last</h2>${log.length ? `<ul>${log.map(logRow).join("")}</ul>` : '<p class="soft">Nothing yet. The first shift has not started.</p>'}</section>
+  <div style="margin-top:34px"><details><summary>Answer key: what is really going on (don't look before a test)</summary>${W.probs.length ? `<div class="key"><table><tr><th>Customer</th><th>Problem</th><th>Right team</th><th>How serious</th><th>Now with</th></tr>${W.probs.map(p => { const k = Problems.list[p.type]; return `<tr><td>${esc(P.all[p.c].company)}</td><td>${esc(k.subject)}</td><td>${k.team}</td><td>${k.level}</td><td>${p.ball === "done" ? "Solved" : p.ball === "customer" ? "The customer" : esc(nameOf(P.all[p.ball]))}</td></tr>`; }).join("")}</table></div>` : '<p class="soft">No problems yet.</p>'}</details>
+  <details><summary>How this world works</summary><p style="max-width:70ch">Fixed rules decide who has a problem, who writes to whom and who forgets to answer. Claude only writes the words. It is told what the person knows, how they write, and nothing about the test. Some customers send an email, some open a ticket, some call, and a few do two of these. When a customer calls, the colleague writes the ticket. Meetings are in a virtual calendar. Your desk reads only your account and the department accounts, never a customer's account and never this answer key. A shift goes from 8:00 AM to 6:00 PM. The page must stay open and visible. The clock waits when somebody is still writing, or when your desk is still reading. If you end a shift early, the next one starts the next morning. Every email uses some of your Claude usage. The kinds of problems come from public pages about legal software. All people, companies and cases are invented, and no real email is ever sent.</p></details></div>
+  <div class="btns" style="margin-top:20px"><button id="over">${Date.now() - sure < 5000 ? "Delete everything and start over?" : "Start over"}</button></div></div>`;
+}
+// ---- The check at the end of a shift
+function shiftScreen() {
+  if (ending) return `<div class="home exam"><h2>The shift is over. Checking your desk.</h2><p role="status">Everybody has stopped. Your desk reads the last messages, and then you see the result.</p></div>`;
+  const x = W.rep; if (!x) return `<div class="home exam"><h2>No finished shift yet</h2><p>Start a shift. When it ends, you see here if everything reached your desk.</p></div>`;
+  const row = (t, ok, n, none) => `<tr><td>${t}</td><td>${n ? `${ok} of ${n}` : "None"}</td><td class="${!n ? "soft" : ok === n ? "good" : "warn"}">${!n ? none : ok === n ? "All right" : plural(n - ok, "mistake")}</td></tr>`, co = c => esc(P.all[c].company), T = t => esc(t);
+  // A close call counts as right only when the CSM says so
+  const type = b => W.probs.find(p => p.id === b.p)?.type, kinds = x.bad.map(b => ({ b, k: Check.kind(b, type(b)), i: x.bad.indexOf(b) })), clear = kinds.filter(y => y.k === "clear"), close = kinds.filter(y => y.k === "close"), said = b => b.say || "";
+  const ai = (t, ok, n, miss) => { const m = kinds.filter(y => miss(y.b)), yes = m.filter(y => said(y.b) === "right").length, no = m.filter(y => y.k === "clear" ? said(y.b) !== "right" : said(y.b) === "wrong").length, you = m.length - yes - no; return `<tr><td>${t}</td><td>${n ? `${ok + yes} of ${n}` : "None"}</td><td>${!n ? '<span class="soft">Nothing to read</span>' : [no && `<span class="warn">${plural(no, "mistake")}</span>`, you && `<b>${you} for you to decide</b>`].filter(Boolean).join(", ") || '<span class="good">All right</span>'}</td></tr>`; };
+  const lvBad = b => b.level && b.level !== b.key, tmBad = b => b.team && b.team !== b.right, words = b => { const m = W.mails.find(m => m.p === b.p && m.from === b.c); return m ? m.body : W.cases.find(k => k.id === b.k)?.log[0]?.text || ""; };
+  const cardOf = ({ b, i, k }) => `<li><p class="soft small">${co(b.c)}, ${via[b.via].toLowerCase()}${b.no ? `, ticket ${b.no}` : ""}</p><p class="q"><b>${T(b.what)}</b></p>${lvBad(b) || tmBad(b) ? `<p class="q" style="white-space:pre-line">${T(words(b).slice(0, 500))}</p>` : ""}${wrong(b).map(t => `<p>${T(t)}</p>`).join("")}<div class="btns">${lvBad(b) || tmBad(b) ? `<button data-say="right" data-i="${i}" aria-pressed="${said(b) === "right"}">The AI was right</button><button data-say="wrong" data-i="${i}" aria-pressed="${said(b) === "wrong"}">The AI was wrong</button>` : ""}${b.k && b.via !== "email" ? `<button class="link" data-call="${b.k}">Read the ticket</button>` : `<button class="link" data-who2="${b.c}">Read the emails</button>`}</div></li>`;
+  const wrong = b => [!b.on && "It is not on your desk.", b.live === 0 && b.diff && `${b.diff}.`, b.twice && "It is on your desk twice.", b.again && !b.said && "The customer wrote again without an answer, and your desk didn't mark it.", b.team && b.team !== b.right && `The AI chose ${b.team}. The answer key says ${b.right}.`, b.level && b.level !== b.key && `The AI said ${b.level}. The answer key says ${b.key}.`].filter(Boolean);
+  const via = { email: "By email", ticket: "By a ticket", phone: "By phone" }, miss = x.all - x.on;
+  return `<div class="home exam"><h2>${x.on === x.all ? x.all ? `All ${x.all} problems are on your desk.` : "It was a quiet shift." : `${plural(miss, "problem")} ${miss === 1 ? "is" : "are"} missing on your desk.`}</h2>
+  <p>${short(x.from)}, ${E.clock(x.from)} to ${E.clock(x.to)}. ${plural(x.came, "new problem")} came in: ${x.email} by email, ${x.ticket} by ticket and ${x.phone} by phone.${x.all > x.came ? ` ${x.all - x.came} more ${x.all - x.came === 1 ? "was" : "were"} still open from before.` : ""}</p>${x.ready ? "" : '<p class="warn">Your desk had not finished reading, so this check may be incomplete.</p>'}${x.rules ? `<p class="warn">${plural(x.rules, "message")} ${x.rules === 1 ? "was" : "were"} read by simple word rules, because Claude didn't answer. The AI rows below include them.</p>` : ""}
+  <ul class="sum"><li><b>${x.solved}</b>solved</li><li><b>${x.open}</b>still open</li><li><b>${x.approve}</b>waiting for your approval</li><li><b>${x.helped}</b>normal emails answered by AI</li></ul>
+  <table class="goals"><tr><th>What we check</th><th>Right</th><th></th></tr>
+  ${row("Every problem is on your desk", x.on, x.all, "No problems")}${row("Every ticket shows the same progress as Salesforce", x.tkOk, x.tk, "No tickets")}${row("Every problem is there only once", x.on - x.twice, x.on, "No problems")}${row("Every meeting request is on your desk", x.meetsOn, x.meets, "No requests")}${x.wt == null ? "" : row("Every customer who wrote again without an answer is marked on your desk", x.wtOk, x.wt, "Nobody had to")}${ai("The AI saw how serious it is", x.lvOk, x.lv, lvBad)}${ai("The AI chose the right department, when only you got the email", x.tmOk, x.tm, tmBad)}</table>
+  <h2 class="s">Did the AI learn from you?</h2>${x.again.length ? `<ul class="cards">${x.again.map(a => `<li><p class="${a.ok ? "good" : "warn"}">${a.ok ? "Yes, it did it your way the second time." : "Not yet. It decided differently again."}</p><p class="q">${T(a.what)}</p><p>You corrected it for ${co(a.first)}. Later ${co(a.then)} had a similar problem.</p><dl>${a.team ? `<div><dt>You said</dt><dd>${T(a.team)}</dd></div><div><dt>The AI then chose</dt><dd>${T(a.aiTeam || "Nothing")}</dd></div>` : ""}${a.level ? `<div><dt>You said</dt><dd>${T(a.level)}</dd></div><div><dt>The AI then chose</dt><dd>${T(a.aiLevel || "Nothing")}</dd></div>` : ""}</dl></li>`).join("")}</ul>` : `<p class="soft">${x.waitingFix ? "You corrected a ticket. A similar problem comes in the next shift." : "You corrected nothing in this shift. Change a department or how serious something is on your desk, and a similar problem comes from another customer later."}</p>`}
+  ${clear.length ? `<h2 class="s">${plural(clear.length, "clear mistake")}</h2><p class="soft">Something is missing or wrong on your desk, a department can't help with it, or the AI missed how serious it is.</p><ul class="cards">${clear.map(cardOf).join("")}</ul>` : ""}
+  ${close.length ? `<h2 class="s">${plural(close.length, "close call")}, you decide</h2><p class="soft">Two people could see these differently. Read what the customer wrote, then say if the AI was right.</p><ul class="cards">${close.map(cardOf).join("")}</ul>` : ""}
+  <div class="btns" style="margin-top:34px"><button class="main" data-env="desk">Open your desk</button><button data-env="home">Back to the start</button></div></div>`;
+}
+function people() {
+  const act = new Set(E.open(W).map(p => p.c)), f = V.find.toLowerCase(), all = P[V.env === "customers" ? "customers" : "staff"].filter(p => (!f || `${p.name} ${p.company || p.team}`.toLowerCase().includes(f)) && (V.env !== "customers" || !V.only || act.has(p.id)));
+  const row = p => { const n = V.app === "sf" ? W.cases.filter(k => V.env === "customers" ? k.c === p.id && k.status !== "Closed" : k.owner === p.id && !["Solved", "Closed"].includes(k.status)).length : news(p.id); return `<button class="pp" data-who="${p.id}" aria-current="${V.who === p.id}">${av(p)}<span>${esc(p.name)}<small>${esc(p.company || p.role)}</small></span>${n ? `<i aria-label="${n} ${V.app === "sf" ? "open tickets" : "unread"}">${n}</i>` : "<span></span>"}</button>`; };
+  return all.length ? V.env === "customers" ? all.map(row).join("") : P.teams.map(t => { const x = all.filter(p => p.team === t); return x.length ? `<p class="grp">${t}</p>${x.map(row).join("")}` : ""; }).join("") : `<p class="empty">${V.only ? "Nobody has a problem right now." : "Nobody has that name."}</p>`;
+}
+const appBar = p => `<div class="apps" role="group" aria-label="Which program"><button data-app="mail" aria-pressed="${V.app === "mail"}">Virtual Gmail</button><button data-app="sf" aria-pressed="${V.app === "sf"}">Virtual Salesforce</button>${V.env === "departments" ? "" : `<button data-app="cal" aria-pressed="${V.app === "cal"}">Virtual Calendar</button>`}<span class="small soft">${V.app === "cal" ? V.env === "csm" ? "Your meetings with customers." : "Customers see only their own meetings." : V.app === "sf" ? V.env === "customers" ? "Customers see only their own tickets, without the internal notes." : V.env === "csm" ? "You see every ticket and all notes." : "Colleagues see every ticket and all notes." : V.env === "csm" ? "Your inbox" : "Read only. Claude writes here."}${V.env === "customers" ? " Your desk can't open this account." : ""}</span></div>`;
+// ---- Virtual Salesforce
+const path5 = ["New", "In progress", "Waiting for customer", "Solved", "Closed"], tagK = k => `<span class="tag s-${k.status.split(" ")[0]}">${k.status}</span>`, ownerOf = k => k.owner ? nameOf(P.all[k.owner]) : "Nobody yet";
+const ticketsFor = p => W.cases.filter(k => p.env === "customers" ? k.c === p.id : p.env === "csm" ? V.all || k.status !== "Closed" : V.all || k.team === p.team).sort((a, b) => (a.status === "Closed") - (b.status === "Closed") || b.upd - a.upd || (a.no < b.no ? 1 : -1));
+const box2 = (p, wide) => { const a = ticketsFor(p), cust = p.env === "customers"; return `<section class="box" aria-label="Tickets"><div class="f">${p.env === "csm" ? "" : '<button class="link back" data-pane="who">All people</button>'}<div><h2>${cust ? "My tickets" : "Tickets"}</h2><p class="small soft">${esc(cust ? `${p.name}, ${p.company}` : p.env === "csm" ? "All customers" : `${p.name}, ${p.team}`)}</p></div>${cust ? "" : `<div class="seg"><button data-all="" aria-pressed="${!V.all}">${p.env === "csm" ? "Open" : "My department"}</button><button data-all="1" aria-pressed="${V.all}">All tickets</button></div>`}</div>${a.map(k => `<button class="row" data-k="${k.id}" aria-current="${V.k === k.id}"><span><span>${esc(cust ? `Ticket ${k.no}` : P.all[k.c].company)}</span><time>${when(k.upd)}</time></span><b class="sn">${esc(k.subject)}</b><span>${tagK(k)}<small class="sn">${cust ? "" : esc(k.owner ? ownerOf(k) : k.team)}</small></span></button>`).join("") || `<p class="empty">${cust ? "No tickets. This customer has only used email, or has no problem." : "No tickets here."}</p>`}</section>`; };
+function ticketView(p) {
+  const k = W.cases.find(x => x.id === V.k && (p.env !== "customers" || x.c === p.id)), cust = p.env === "customers"; if (!k) return '<p class="empty">Choose a ticket to open it.</p>';
+  const c = P.all[k.c], at = path5.indexOf(k.status), talk = [...E.thread(W, k.th).map(m => ({ t: m.t, m })), ...(cust ? [] : k.log.filter(l => l.text).map(l => ({ t: l.t, l })))].sort((a, b) => a.t - b.t || !!a.l - !!b.l);
+  return `<button class="link back" data-pane="box">Back to the tickets</button><p class="small soft">Ticket ${k.no}</p><h2>${esc(k.subject)}</h2><ol class="steps" aria-label="Status">${path5.map((x, i) => `<li class="${i === at ? "at" : i < at ? "on" : ""}" ${i === at ? 'aria-current="step"' : ""}>${x}</li>`).join("")}</ol>
+  <dl class="fa"><div><dt>Customer</dt><dd>${esc(c.name)}<br><span class="small soft">${esc(c.company)}</span></dd></div>${cust ? "" : `<div><dt>Department</dt><dd>${k.team}</dd></div>`}<div><dt>Who has it</dt><dd>${esc(ownerOf(k))}</dd></div><div><dt>Opened</dt><dd>${when(k.t)}<br><span class="small soft">${{ Email: "From an email", Phone: "By phone, written down by a colleague", "Customer login": "By the customer", "Customer success": "By customer success" }[k.origin]}</span></dd></div></dl>
+  <h3>${cust ? "Messages" : "Messages and notes"}</h3>${talk.map(({ m, l, t }) => l ? `<div class="nt"><p class="small"><b>${esc(nameOf(P.all[l.who]))}</b>, internal note, ${when(t)}</p><p>${esc(l.text)}</p></div>` : msgHtml(m)).join("")}
+  ${p.env === "csm" ? `<form data-send="note"><label for="body">Internal note<textarea id="body" required style="min-height:90px">${esc(drafts[`note${k.id}`]?.body || "")}</textarea></label><p class="small soft">Colleagues can read it. The customer can't.</p><div class="btns"><button class="main" >Add the note</button></div></form>` : ""}`;
+}
+// ---- Virtual Calendar
+const stay = v => ({ asked: ["Waiting for the CSM", "New"], offered: ["Waiting for the customer", "Waiting"], yes: [W.t >= v.day * E.DAY + v.start + v.min ? "Took place" : "Confirmed", "Solved"], no: ["Declined", "Waiting"] })[v.state];
+function calendar(p, csm) {
+  const a = W.meets.filter(v => csm || v.c === p.id).sort((x, y) => x.day - y.day || x.start - y.start), days = [...new Set(a.map(v => v.day))], now = E.dayNo(W.t), other = v => csm ? `${P.all[v.c].name}, ${P.all[v.c].company}` : me || "Customer success manager";
+  const row = v => { const [t, c] = stay(v); return `<li><time>${E.clock(v.start)}</time><div><b>${esc(v.title)}</b><p class="small soft">${esc(other(v))}, ${v.min} minutes</p>${csm && v.state === "asked" ? `<div class="btns" style="margin-top:8px"><button class="main" data-meet="yes" data-v="${v.id}">Say yes</button><button data-meet="no" data-v="${v.id}">Say no</button><button data-env="desk">Suggest another time on your desk</button></div>` : ""}</div><span class="tag s-${c}">${csm && v.state === "asked" ? "Waiting for you" : csm ? t : t.replace("the customer", "you")}</span></li>`; };
+  return `${csm ? "" : '<button class="link back" data-pane="who">All people</button>'}<h2>${csm ? "Your calendar" : `${esc(p.name)}'s calendar`}</h2>${days.length ? days.map(d => `<h3>${d === now ? "Today, " : d === now + 1 ? "Tomorrow, " : ""}${E.dayName(d * E.DAY)}, ${E.dateOf(d * E.DAY)}</h3><ul>${a.filter(v => v.day === d).map(row).join("")}</ul>`).join("") : `<p class="soft">${csm ? "No meetings yet. Customers ask for one now and then." : "No meetings."}</p>`}`;
+}
+function mailScreen() {
+  const csm = V.env === "csm", p = csm ? P.csm : P.all[V.who], list = p ? threads(p.id, V.box) : [], wide = innerWidth > 1000;
+  const who = csm ? "" : `<section class="who" aria-label="People"><div class="f"><input id="find" type="search" placeholder="${V.env === "customers" ? "Find a customer" : "Find a colleague"}" aria-label="Find a person" value="${esc(V.find)}">${V.env === "customers" ? `<div class="seg"><button data-only="" aria-pressed="${!V.only}">All 50</button><button data-only="1" aria-pressed="${V.only}">Problem now (${new Set(E.open(W).map(x => x.c)).size})</button></div>` : ""}</div><div id="people">${people()}</div></section>`;
+  const box = p ? `<section class="box" aria-label="Mailbox"><div class="f">${csm ? "" : '<button class="link back" data-pane="who">All people</button>'}<div><h2>${esc(nameOf(p))}</h2><p class="small soft" style="overflow-wrap:anywhere">${esc(p.email)}</p></div>${csm ? '<button class="main" data-new="1">Write an email</button>' : ""}<div class="seg"><button data-box="in" aria-pressed="${V.box === "in"}">Inbox${news(p.id) ? ` (${news(p.id)})` : ""}</button><button data-box="out" aria-pressed="${V.box === "out"}">Sent</button></div></div>${list.map(x => { const o = P.all[V.box === "in" ? x.last.from : x.last.to], n = x.ms.some(m => isNew(m, p.id)); return `<button class="row ${n ? "new" : ""}" data-th="${x.th}" aria-current="${V.th === x.th}"><span><span>${V.box === "in" ? "" : "To "}${esc(nameOf(o))}${x.ms.length > 1 ? ` <span class="soft">${x.ms.length}</span>` : ""}</span><time>${when(x.last.t)}</time></span><b class="sn">${esc(x.last.subject)}</b><small class="sn">${esc(x.last.body.replace(/^H[^\n]{0,30}\n+/, "").replace(/\s+/g, " ").slice(0, 110))}</small></button>`; }).join("") || `<p class="empty">${V.box === "in" ? "The inbox is empty." : "Nothing sent yet."}${p.env === "customers" && W.cases.some(k => k.c === p.id && k.origin === "Customer login") ? " This customer opened a ticket instead. Look in Virtual Salesforce." : ""}</p>`}</section>` : wide ? '<section class="box"><p class="empty">Choose a person to open their mailbox.</p></section>' : "";
+  if (V.app === "cal") return `${appBar(p)}<div class="mail ${csm ? "calbox" : ""}" data-pane="${V.pane}">${who}<section class="read cal" aria-label="Calendar" style="${csm ? "" : "grid-column:span 2"}">${p ? calendar(p, csm) : '<p class="empty">Choose a customer to open their calendar.</p>'}</section></div>`;
+  if (V.app === "sf") return `${appBar(p)}<div class="mail ${csm ? "csmbox" : ""}" data-pane="${V.pane}">${who}${p ? box2(p) : wide ? '<section class="box"><p class="empty">Choose a person to open their Salesforce.</p></section>' : ""}<section class="read sfb" aria-label="Ticket">${p ? ticketView(p) : ""}</section></div>`;
+  return `${appBar(p)}<div class="mail ${csm ? "csmbox" : ""}" data-pane="${V.pane}">${who}${box}<section class="read" aria-label="Email">${p ? reading(p, csm) : ""}</section></div>`;
+}
+const people2 = () => [...P.staff.map(s => [s, s.team]), ...P.customers.map(c => [c, c.company])];
+function compose(kind, ms) {
+  const k = kind + (V.th || ""), d = drafts[k] ||= {}, lastIn = ms?.filter(m => m.to === "csm").at(-1) || ms?.at(-1);
+  if (kind === "reply") { const to = lastIn.from === "csm" ? lastIn.to : lastIn.from; return `<form data-send="reply" data-to="${to}"><label for="body">Answer to ${esc(nameOf(P.all[to]))}<textarea id="body" required>${esc(d.body || "")}</textarea></label><div class="btns"><button class="main" >Send</button><button type="button" data-mode="">Cancel</button></div></form>`; }
+  return `<form data-send="${kind}"><label for="to">To<select id="to" required><option value="">Choose a person</option>${P.teams.map(t => `<optgroup label="${t}">${P.staff.filter(s => s.team === t).map(s => `<option value="${s.id}" ${d.to === s.id ? "selected" : ""}>${esc(s.name)}, ${esc(s.role)}</option>`).join("")}</optgroup>`).join("")}<optgroup label="Customers">${P.customers.map(c => `<option value="${c.id}" ${d.to === c.id ? "selected" : ""}>${esc(c.name)}, ${esc(c.company)}</option>`).join("")}</optgroup></select></label>${kind === "new" ? `<label for="subject">Subject<input id="subject" required value="${esc(d.subject || "")}"></label>` : ""}<label for="body">Your message<textarea id="body" required>${esc(d.body || "")}</textarea></label>${kind === "forward" ? '<p class="small soft">The customer\'s last email is added below your message.</p>' : ""}<div class="btns"><button class="main" >Send</button><button type="button" data-mode="">Cancel</button></div></form>`;
+}
+const msgHtml = m => { const f = P.all[m.from], i = m.body.search(/\n\n> /), t = i < 0 ? m.body : m.body.slice(0, i), q = i < 0 ? "" : m.body.slice(i + 2).replace(/^> ?/gm, ""); return `<article class="msg" data-env="${f.env}"><header>${av(f)}<span><b>${esc(nameOf(f))}</b> <span class="small soft">to ${esc(nameOf(P.all[m.to]))}${m.ch ? ", on the ticket" : V.app === "sf" ? ", by email" : ""}</span><br><span class="small soft">${esc(f.company ? `${f.role}, ${f.company}` : f.id === "csm" ? f.role : `${f.role}, ${f.team}`)}</span></span><time class="small soft">${when(m.t)}</time></header><p class="b">${esc(t)}</p>${q ? `<blockquote>${esc(q)}</blockquote>` : ""}${m.auto ? '<p class="small soft" style="margin-top:8px">Answered by AI. Your desk doesn\'t show this mark.</p>' : ""}${m.by === "prepared" ? '<p class="small soft" style="margin-top:8px">Prepared text, not written by Claude.</p>' : ""}</article>`; };
+function reading(p, csm) {
+  const back = '<button class="link back" data-pane="box">Back to the mailbox</button>';
+  if (csm && V.mode === "new") return `${back}<h2>New email</h2>${compose("new")}`;
+  const ms = V.th ? mine(p.id).filter(m => m.th === V.th) : []; if (!ms.length) return `<p class="empty">${csm ? "Choose an email to read it." : `Claude plays ${esc(p.name)}. You can read along, but only ${esc(p.name.split(" ")[0])} writes from this mailbox.`}</p>`;
+  return `${back}<h2>${esc(ms[0].subject)}</h2>${ms.map(msgHtml).join("")}
+  ${csm ? V.mode === "reply" || V.mode === "forward" ? compose(V.mode, ms) : '<div class="btns"><button class="main" data-mode="reply">Answer</button><button data-mode="forward">Forward to a colleague</button></div>' : `<p class="small soft" style="border-top:1px solid var(--line);padding-top:14px">Claude plays ${esc(p.name)}. You can read along here.</p>`}`;
+}
+function draw() {
+  const a = document.activeElement, id = a?.id, sel = id && a.selectionStart, tops = [...document.querySelectorAll(".mail>section")].map(s => [s.className, s.scrollTop]);
+  document.body.dataset.env = V.env; time(); { const f = $("desk"), on = V.env === "desk"; f.classList.toggle("off", !on); f.setAttribute("aria-hidden", !on); f.tabIndex = on ? 0 : -1; if (on && inited) toDesk({ world: "show" }); } $("note").textContent = note; $("note").hidden = !note;
+  const det = [...$("view").querySelectorAll("details")].map(x => x.open), dv = $("view").dataset.env === V.env; $("view").dataset.env = V.env;
+  $("view").innerHTML = ready ? V.env === "home" ? home() : V.env === "shift" ? shiftScreen() : V.env === "exam" ? examScreen() : V.env === "desk" ? "" : mailScreen() : '<p class="empty">Opening the virtual company.</p>';
+  document.documentElement.style.setProperty("--top", `${(V.env === "desk" ? $("desk") : document.querySelector(".mail") || $("view")).offsetTop}px`);
+  if (dv) $("view").querySelectorAll("details").forEach((x, i) => { x.open = !!det[i]; });
+  for (const [c, y] of tops) { const s = document.querySelector(`.mail>.${c}`); if (s) s.scrollTop = y; }
+  if (id && $(id) && a !== $(id)) { $(id).focus({ preventScroll: true }); try { if (sel != null) $(id).setSelectionRange(sel, sel); } catch { } }
+}
+const markRead = () => { if (V.env !== "csm" || !V.th) return; let ch = false; for (const m of W.mails) if (m.th === V.th && isNew(m, "csm")) { W.seen[m.id] = 1; ch = true; } if (ch) save(); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (b.id === "start" || b.id === "start2") return startShift(); if (b.id === "pause") return sh ? pauseShift() : startShift(); if (b.id === "end") return void endShift(); if (b.id === "examGo") return void startExam(); if (b.id === "examStop") { if (run) run.stop = true; return; }
+  if (d.agree) { const x = Exam.list.find(q => q.id === d.agree), k = signOf(x, exam.a[x.id]); exam.ok = { ...exam.ok }; if (exam.ok[k]) delete exam.ok[k]; else exam.ok[k] = 1; V.good = !!$("goodones")?.open; keepExam(); return draw(); }
+  if (b.id === "over") return ending ? 0 : void startOver();
+  if (d.meet) { const v = W.meets.find(x => x.id === d.v), f = P.all[v.c].name.split(" ")[0], yes = d.meet === "yes"; lead = true; E.meet(W, { id: v.id, k: d.meet, body: yes ? `Hi ${f},\n\n${E.whenMeet(v)} works for me. I look forward to it.` : `Hi ${f},\n\nThank you for asking. I'm sorry, but I can't make it then. Is there a question I can answer by email?` }); note = yes ? "Confirmed. The customer got your answer by email." : "Declined. The customer got your answer by email."; draw(); feed(); return void save(); }
+  if (d.say) { const b = W.rep?.bad[+d.i]; if (!b) return; if (b.say === d.say) delete b.say; else b.say = d.say; draw(); document.querySelector(`[data-say="${d.say}"][data-i="${d.i}"]`)?.focus({ preventScroll: true }); return save(); }
+  if (d.env) { V = { ...V, env: d.env, who: "", th: "", k: "", box: "in", mode: "", find: "", only: d.env === "customers" && E.open(W).length > 0, app: d.env === "departments" && V.app === "cal" ? "mail" : V.app, pane: V.app === "cal" && d.env === "csm" ? "read" : d.env === "csm" ? "box" : "who" }; scrollTo(0, 0); }
+  else if (d.who2) { V = { ...V, env: "customers", who: d.who2, app: "mail", box: "out", th: "", k: "", only: false, find: "", mode: "", pane: "box" }; scrollTo(0, 0); }
+  else if (d.who) V = { ...V, who: d.who, th: "", k: "", box: "in", pane: V.app === "cal" ? "read" : "box" }; else if (d.app) V = { ...V, app: d.app, th: "", k: "", mode: "", pane: d.app === "cal" ? V.env === "csm" || V.who ? "read" : "who" : V.env === "csm" || V.who ? "box" : "who" }; else if (d.k) V = { ...V, k: d.k, pane: "read" }; else if ("all" in d) V = { ...V, all: !!d.all, k: "" }; else if (d.box) V = { ...V, box: d.box, th: "", mode: "" };
+  else if (d.th) { V = { ...V, th: d.th, mode: "", pane: "read" }; markRead(); } else if (d.pane) V = { ...V, pane: d.pane, th: d.pane === "box" ? "" : V.th, k: d.pane === "box" ? "" : V.k, mode: "" };
+  else if ("only" in d) V.only = !!d.only; else if (d.new) V = { ...V, mode: "new", th: "", pane: "read" }; else if ("mode" in d) V = { ...V, mode: d.mode, pane: V.th ? "read" : "box" };
+  else if (d.call) { const k = W.cases.find(x => x.id === d.call); V = { ...V, env: "departments", who: k.owner && k.owner !== "csm" ? k.owner : k.log.find(l => l.who !== "csm")?.who || P.staff.find(x => x.team === k.team)?.id || P.staff[0].id, app: "sf", k: k.id, th: "", all: true, find: "", mode: "", pane: "read" }; scrollTo(0, 0); }
+  else if (d.open) { const m = W.mails.find(x => x.id === d.open), kk = m.ch && W.cases.find(x => x.th === m.th), who = m.to === "csm" ? P.csm : P.all[m.to]; V = { ...V, env: who.env, who: who.id, box: "in", th: m.th, mode: "", only: false, find: "", pane: "read", app: kk ? "sf" : "mail", k: kk?.id || "", all: !!kk }; markRead(); scrollTo(0, 0); } else return;
+  draw(); if (d.th || d.open || d.k) document.querySelector(".read")?.scrollTo(0, 0); if (d.mode || d.new) (d.mode === "reply" ? $("body") : $("to"))?.focus(); if (d.env && b.closest("nav")) document.querySelector(`header [data-env="${d.env}"]`).focus();
+});
+document.addEventListener("input", e => { const t = e.target; if (t.id === "find") { V.find = t.value; $("people").innerHTML = people(); } else if (t.form?.dataset.send) (drafts[t.form.dataset.send + (V.k || V.th || "")] ||= {})[t.id] = t.value; });
+document.addEventListener("submit", e => {
+  e.preventDefault(); const f = e.target, k = f.dataset.send; if (!k || ending) return; if (k === "note") { const x = $("body").value.trim(); if (!x) return; lead = true; E.ticket(W, { k: V.k, text: x }); delete drafts[`note${V.k}`]; draw(); feed(); save(); return; } const body = $("body").value.trim(), to = f.dataset.to || $("to").value; if (!body || !to) return;
+  const m = (lead = true, E).csmSends(W, k === "reply" ? { to, th: V.th, body } : k === "forward" ? { to, body: body + quoteOf(V.th), subject: `Fwd: ${E.thread(W, V.th)[0].subject}`, quote: V.th } : { to, body, subject: $("subject").value.trim() });
+  delete drafts[k + (V.th || "")]; V = { ...V, mode: "", th: m.th, box: k === "reply" ? V.box : "out", pane: "read" }; note = `Sent to ${P.all[to].name}.${running() ? "" : " They answer when the shift goes on."}`; draw(); feed(); save();
+});
+const quoteOf = th => { const m = E.thread(W, th).filter(x => x.from !== "csm").at(-1); return m ? `\n\n${`${P.all[m.from].name} wrote:\n${m.body}`.split("\n").map(l => `> ${l}`).join("\n")}` : ""; };
+document.addEventListener("change", e => { const t = e.target; if (t.id === "speed") day.ms = +t.value; if (t.id === "kind") day.busy = !!t.value; if (t.id === "helper") { W.helper = t.checked; lead = true; save(); } });
+addEventListener("resize", () => document.documentElement.style.setProperty("--top", `${(V.env === "desk" ? $("desk") : document.querySelector(".mail") || $("view")).offsetTop}px`));
+// ---- Start
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x?.run && Array.isArray(x.mails)) W = { ...W, ...x, cases: x.cases || [], meets: x.meets || [], again: x.again || [] }; } catch { }
+try { const x = JSON.parse(localStorage.getItem(EX)); if (x?.a) exam = examFrom(x); } catch { }
+let booted = false; draw(); openDesk();
+(async () => {
+  const use = n => Promise.race([Promise.resolve(window.claude?.use?.(n) ?? null).catch(() => null), new Promise(r => setTimeout(r, 8000, null))]);
+  const [d, s, u] = await Promise.all([use("db"), use("sample"), use("user")]); sample = s;
+  if (u) try { const id = await u.id(), n = (await u.profiles([id]))?.[id]?.name; if (n) { full = String(n).trim(); me = full.split(" ")[0]; } } catch { }
+  if (!s) note = "Claude can't write here, so the people use prepared texts.";
+  booted = true; if (!d) { ready = true; draw(); return initDesk(); }
+  db = d; const late = setTimeout(() => { if (!ready) { ready = true; note = "The shared world didn't load. This browser's copy is shown."; draw(); initDesk(); } }, 10000);
+  for (const c of ["world", "mails", "problems", "tickets", "desk", "exam"]) db.collection(c).onSnapshot(q => { if (q.metadata?.fromCache && !q.docs.length) return; snap[c] = Object.fromEntries(q.docs.map(x => [x.id, x.data()])); if (c === "exam") { const x = snap.exam.last; if (!run && x?.at && x.at >= (exam.at || 0)) { exam = examFrom(JSON.parse(JSON.stringify(x))); if (["home", "exam"].includes(V.env)) draw(); } return; } c === "desk" ? ready && follow() : incoming(); if (ready) clearTimeout(late); }, () => { if (c === "desk") snap.desk = {}; if (!ready) { ready = true; draw(); } initDesk(); });
+  draw();
+})();
+}
+</script></body></html>

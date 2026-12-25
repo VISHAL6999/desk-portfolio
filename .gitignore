@@ -1,0 +1,26 @@
+# Only Desk and the virtual company belong in this repository. Everything else in this folder stays out.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/tests/
+!/virtual-company/
+!/csm-request-desk/
+
+# Never commit
+.env*
+*.pem
+*.key
+*.p12
+id_rsa*
+*credentials*
+*.log
+*.zip
+*.tar.gz
+.DS_Store
+__pycache__/
+node_modules/
+.cache/
+tests/results/
+browser-profile/
+/csm-request-desk/al.png

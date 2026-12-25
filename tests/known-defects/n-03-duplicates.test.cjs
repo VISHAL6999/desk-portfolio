@@ -1,0 +1,13 @@
+const finding = require("../support/finding.cjs"), text = "Upload fails for our law firm.";
+finding({
+  id: "N-03", name: "Duplicate communications", severity: "High", objective: "Doubled mail is not a new complaint, and a real second complaint is never hidden.",
+  given: "Known customers, five ways to send something twice.", input: [text, "Still no answer. The upload is still broken for us."],
+  steps: ["Same id twice in one delivery", "Same id again in a later delivery", "Same words with a new id", "Same words from two customers", "A real second complaint two hours later"], expected: "Exact doubles count once. Resent words are recognized. Two customers stay two. A real second complaint is visible."
+}, async ({ desk, check, setup }) => {
+  const count = r => r.items.filter(i => i.text === text).length, say = [["still", { match: "same" }]];
+  let d = await desk({ say }), m = d.mail("harlow", "mina", text, { th: "A" }); d.world.mails.push({ ...m }); await d.deliver(560); let r = await d.reqs("harlow"); setup("case 1 makes one ticket", r.length === 1); check("1. same id twice in one delivery", "shown once", `shown ${count(r[0])} times`, count(r[0]) === 1);
+  d = await desk({ say }); m = d.mail("harlow", "mina", text, { th: "A" }); await d.deliver(560); d.world.mails.push({ ...m }); await d.deliver(600); r = await d.reqs("harlow"); check("2. same id in a later delivery", "1 ticket, shown once", `${r.length} ticket, shown ${count(r[0])} times`, r.length === 1 && count(r[0]) === 1);
+  d = await desk({ say }); d.mail("harlow", "mina", text, { th: "A" }); d.mail("harlow", "mina", text, { th: "A" }); await d.deliver(560); r = await d.reqs("harlow"); check("3. same words with a new id: one ticket", "1 ticket", `${r.length} ticket`, r.length === 1); check("3. same words with a new id: recognized as a double", "not counted as a second complaint", r[0].chase ? "marked: the customer wrote again" : "not counted", !r[0].chase);
+  d = await desk({ say }); d.mail("harlow", "mina", text); d.mail("quillon", "mina", text); await d.deliver(560); const a = (await d.reqs("harlow")).length, b = (await d.reqs("quillon")).length; check("4. same words from two customers", "1 ticket each", `${a} and ${b}`, a === 1 && b === 1);
+  d = await desk({ say }); d.mail("harlow", "mina", text, { th: "A" }); await d.deliver(560); d.mail("harlow", "mina", "Still no answer. The upload is still broken for us.", { th: "A", t: 680 }); await d.deliver(680); r = await d.reqs("harlow"); check("5. a real second complaint", "1 ticket, both messages, marked", `${r.length} ticket, ${r[0].items.length} messages, ${r[0].chase ? "marked" : "not marked"}`, r.length === 1 && r[0].items.length === 2 && !!r[0].chase);
+});

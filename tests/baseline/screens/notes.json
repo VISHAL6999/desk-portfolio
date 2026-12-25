@@ -1,0 +1,850 @@
+[
+ {
+  "screen": "01-dashboard",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "We went over budget on a matter and nobo",
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 4,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "01-dashboard",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "01-dashboard",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 7,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "02-customers",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "02-customers",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "02-customers",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "03-customer-profile",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 1,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "03-customer-profile",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "03-customer-profile",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 1,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "04-tickets",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "04-tickets",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "04-tickets",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 15,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "05-ticket-details",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "05-ticket-details",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "05-ticket-details",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 15,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "06-approvals",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "06-approvals",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "06-approvals",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Finance wants all legal costs that are n",
+   "Our IT department asks which email addre",
+   "Finance wants all legal costs that are n",
+   "It looks like we paid the January subscr"
+  ],
+  "cutN": 10,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "07-approval-panel",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "07-approval-panel",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "07-approval-panel",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Finance wants all legal costs that are n",
+   "Our IT department asks which email addre",
+   "Finance wants all legal costs that are n",
+   "It looks like we paid the January subscr"
+  ],
+  "cutN": 10,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "08-departments",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "08-departments",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "08-departments",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "09-department-support",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "09-department-support",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "09-department-support",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Some documents are not in the matter any",
+   "Nobody in our legal team can sign in sin",
+   "Some documents are not in the matter any",
+   "Our law firm's invoice was rejected agai"
+  ],
+  "cutN": 16,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "10-overdue-tickets",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "10-overdue-tickets",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "10-overdue-tickets",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo",
+   "Nobody in our legal team can sign in sin",
+   "Some documents are not in the matter any"
+  ],
+  "cutN": 5,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "11-reports",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "11-reports",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "11-reports",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "12-daily-briefing",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "We went over budget on a matter and nobo",
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 4,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "12-daily-briefing",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "12-daily-briefing",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 7,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "13-notifications",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "We went over budget on a matter and nobo",
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 4,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "13-notifications",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "13-notifications",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 7,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "14-rules-and-settings",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "14-rules-and-settings",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "14-rules-and-settings",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "15-email-and-meetings",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "15-email-and-meetings",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "15-email-and-meetings",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "16-plan-my-day",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "16-plan-my-day",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "16-plan-my-day",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "17-search",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "We went over budget on a matter and nobo",
+   "Nobody in our legal team can sign in sin"
+  ],
+  "cutN": 9,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "17-search",
+  "size": "mobile",
+  "over": 0,
+  "cut": [
+   "Finance wants all legal costs that are n",
+   "Finance wants all legal costs that are n",
+   "One law firm says the page where they up",
+   "One of our law firms gets an error when "
+  ],
+  "cutN": 6,
+  "small": 0,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "17-search",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Everyone talks about the new version, bu",
+   "Everyone talks about the new version, bu",
+   "Some documents are not in the matter any",
+   "We went over budget on a matter and nobo"
+  ],
+  "cutN": 12,
+  "small": 1,
+  "broken": 0,
+  "ownFont": true,
+  "errors": []
+ },
+ {
+  "screen": "20-company-start",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "20-company-start",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "20-company-start",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "21-company-customers",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "21-company-customers",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "21-company-customers",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "22-company-departments",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "22-company-departments",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "22-company-departments",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "23-company-csm",
+  "size": "desktop",
+  "over": 0,
+  "cut": [
+   "Re: No warning before we went over budge",
+   "Re: Still waiting: Request form does not",
+   "Re: No warning before we went over budge",
+   "Fwd: When do we move to the new version?"
+  ],
+  "cutN": 5,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "23-company-csm",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "23-company-csm",
+  "size": "tablet",
+  "over": 0,
+  "cut": [
+   "Re: No warning before we went over budge",
+   "Re: Still waiting: Request form does not",
+   "Re: No warning before we went over budge",
+   "Fwd: When do we move to the new version?"
+  ],
+  "cutN": 5,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "24-company-ai-test",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "24-company-ai-test",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "24-company-ai-test",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "25-company-end-check",
+  "size": "desktop",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "25-company-end-check",
+  "size": "mobile",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ },
+ {
+  "screen": "25-company-end-check",
+  "size": "tablet",
+  "over": 0,
+  "cut": [],
+  "cutN": 0,
+  "small": 0,
+  "broken": 0,
+  "ownFont": false,
+  "errors": []
+ }
+]

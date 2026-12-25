@@ -1,0 +1,15 @@
+{
+ "mode": "offline",
+ "provider": "SET_PROVIDER",
+ "model": "SET_EXACT_MODEL_ID",
+ "effort": "SET_EFFORT",
+ "maxOutputTokens": "SET_A_NUMBER",
+ "timeoutSeconds": 120,
+ "caseLimit": "SET_A_NUMBER_FROM_1_TO_100",
+ "maxRequests": "SET_A_NUMBER",
+ "maxAttemptsPerCase": 2,
+ "maxBudgetUsd": "SET_YOUR_SPENDING_LIMIT",
+ "orderSeed": "desk-benchmark-1",
+ "labels": "v1",
+ "approval": { "by": "SET_NAME_OF_THE_PERSON_WHO_APPROVES", "on": "SET_DATE_YYYY-MM-DD" }
+}
